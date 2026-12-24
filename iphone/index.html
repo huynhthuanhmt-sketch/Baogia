@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-ZkXdAVhlXq18w21eYLHl5In4eYjt5OuD+tAgYLeS+Ro='; base-uri 'none'; frame-src 'none'; form-action 'none'">
+<title>Thuận English · Bản iPhone</title>
+<link rel="icon" href="/english/icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1d1d1f;--hint:#595960;--blue:#06c;--line:#e1e2e5}
+@media(prefers-color-scheme:dark){:root{--bg:#151516;--fg:#fafafc;--hint:#bbbcc5;--blue:#72b5ff;--line:#37373b}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.48 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.015em}
+main{max-width:470px;margin:clamp(32px,10vh,110px) auto 24px;padding:0 22px}
+header{display:flex;gap:15px;align-items:center}
+img{border-radius:19px;width:76px;height:76px}
+h1{font-size:clamp(22px,6vw,28px);letter-spacing:-.04em;line-height:1.2;margin:0 0 5px}
+p{margin:20px 0 14px}small{font-size:15px;color:var(--hint)}
+button{display:block;border:none;color:var(--blue);font:inherit;font-weight:550;cursor:pointer;background:none;width:100%;min-height:46px}
+button[hidden],[hidden]{display:none}
+#download{border-radius:14px;background:#0666cb;color:#fff;min-height:52px}
+#download:disabled{opacity:.68;cursor:progress}
+#status{font-size:15px;color:var(--hint);margin-top:10px}
+#status:empty{margin:0}
+section{margin-top:15px;border-top:1px solid var(--line);padding-top:19px}
+h2{font-size:18px;margin:0}
+ol{padding-left:23px;margin:12px 0}li{margin-bottom:9px}
+a{color:var(--blue);text-underline-offset:3px}b{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/english/icon.png" width="76" height="76" alt=""><div><h1>Thuận English</h1><small>beta 1 · iOS 18 trở lên</small></div></header>
+<p id="intro">Mở liên kết mời đầy đủ trên máy Mac hoặc Windows để tải bản iPhone.</p>
+<div id="actions" hidden>
+<button id="download">Tải bản iPhone · 28,3 MB</button>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="copy">Sao chép liên kết mời</button>
+</div>
+<section id="how" hidden>
+<h2>Cài lần đầu</h2>
+<ol>
+<li>Trên máy tính, cài <a href="https://sideloadly.io/" rel="noopener noreferrer" target="_blank">Sideloadly</a> và tải tệp IPA ở trên.</li>
+<li>Nối iPhone bằng cáp, mở khóa và chọn <b>Tin cậy</b> nếu được hỏi.</li>
+<li>Kéo tệp IPA vào Sideloadly. Chọn iPhone, dùng tài khoản Apple của bạn và bấm <b>Start</b>.</li>
+</ol>
+<small>Nếu iPhone yêu cầu, hãy bật Chế độ nhà phát triển và xác nhận nhà phát triển của bạn. Tài khoản miễn phí cần ký lại sau 7 ngày.</small>
+</section>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id),statusEl=byId('status'),button=byId('download');
+const parts=["ios64-1.bin","ios64-2.bin","ios64-3.bin","ios64-4.bin"], expected='a7b5df20c61cc59ea59a745fbd9236ee2b5b7182d4c30eeb73882adbea50f9b3';
+const token=location.hash.slice(1);
+const invite=location.origin+'/iphone/#'+token;
+if(/^[A-Za-z0-9_-]{43}$/.test(token)){
+ byId('intro').textContent='Đây là ứng dụng iOS gốc. Cần Mac hoặc Windows để ký và cài miễn phí.';
+ byId('actions').hidden=false;
+ byId('how').hidden=false;
+}
+byId('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(invite);byId('copy').textContent='Đã sao chép liên kết mời'}catch{prompt('Sao chép liên kết mời',invite)}
+};
+button.onclick=async()=>{
+ button.disabled=true;statusEl.textContent='Đang tải tệp IPA…';
+ try{
+  const raw=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),ch=>ch.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  let n=0;
+  const blocks=await Promise.all(parts.map(async id=>{
+   const response=await fetch('/iphone/'+id,{credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw Error('network');
+   const dat=new Uint8Array(await response.arrayBuffer());
+   const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:dat.subarray(0,12),additionalData:new TextEncoder().encode(id)},key,dat.subarray(12));
+   statusEl.textContent='Đang tải '+Math.round(++n*100/parts.length)+'%';
+   return bytes
+  }));
+  const file=new Blob(blocks,{type:'application/octet-stream'});
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()));
+  if(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!==expected)throw Error('corrupt');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(file);a.download='ThuanEnglish-beta1.ipa';a.textContent='Lưu tệp IPA';
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),120000);
+  statusEl.textContent='Tệp đã sẵn sàng. Mở bằng Sideloadly trên máy tính.';
+ }catch(e){statusEl.textContent=e.name==='OperationError'?'Liên kết mời chưa đúng. Hãy mở lại liên kết gốc.':'Tải chưa thành công. Vui lòng thử lại khi có mạng.'}
+ finally{button.disabled=false}
+};
+</script>
+</body>
+</html>
