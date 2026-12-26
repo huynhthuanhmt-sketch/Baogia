@@ -348,6 +348,40 @@ button.newLesson-link{background:#233555;color:#ffda95;border-color:transparent}
 
 #screen .path-start .translation{margin:-6px 0 16px;color:var(--muted);font-weight:400}
 #screen .path-start .eyebrow{letter-spacing:0;text-transform:none}
+.ielts-study{max-width:46rem;margin:0 auto;width:100%;overflow-wrap:anywhere}
+.ielts-study .section-head{margin-bottom:.6rem}
+.ielts-study h2,.ielts-study h3{font-size:1.1rem;line-height:1.4;margin:.9rem 0 .4rem}
+.ielts-study p{line-height:1.55;margin:.55rem 0}
+.ielts-study .ielts-en{font-size:1.13rem;line-height:1.6;white-space:pre-line}
+.ielts-study .translation,.ielts-more .translation{color:var(--muted);line-height:1.55}
+.ielts-study button,.ielts-more summary{min-height:46px;white-space:normal;line-height:1.35}
+.ielts-study button{margin-block:.28rem}
+.ielts-study>.primary,.ielts-study>.quiet,.ielts-focus>.primary,.ielts-exercise>.primary{display:block;width:100%}
+.ielts-study .ielts-back{text-align:left;padding-left:0;color:var(--blue)}
+.ielts-study .ielts-row,.ielts-study .ielts-opt{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:.8rem;border:none;border-bottom:1px solid var(--line);background:transparent;border-radius:0;width:100%;margin:0;padding:.82rem .15rem;color:var(--navy);box-shadow:none}
+.ielts-study .ielts-row>span:nth-child(2){flex:1}
+.ielts-study .ielts-row small{display:block;font-size:.81rem;color:var(--muted);margin:.15rem 0 0}
+.ielts-study .ielts-row small:last-child:not(:first-child){max-width:100%}
+.ielts-study .ielts-row>small:last-child{text-align:right;max-width:30%}
+.ielts-study .ielts-row:disabled{opacity:.72}
+.ielts-study .ielts-n{font-size:1.2rem;color:var(--blue);font-variant-numeric:tabular-nums;min-width:.95rem}
+.ielts-study .ielts-opt.hit{opacity:1;color:#78e4b0}
+.ielts-study .ielts-opt.miss{opacity:.75;text-decoration:line-through}
+.ielts-study .ielts-opt.hit:after{content:'✓'}
+.ielts-more{margin:.65rem 0}
+.ielts-more>summary,.ielts-more>a{color:var(--blue);cursor:pointer;padding:.7rem 0;font-weight:550}
+.ielts-more>a{display:block}
+.ielts-study .ielts-check{display:flex;gap:.8rem;align-items:flex-start;line-height:1.5;padding:.65rem 0;min-height:44px;cursor:pointer}
+.ielts-study .ielts-check input{width:1.25rem;height:1.25rem;flex:none;margin:.15rem 0 0;accent-color:var(--accent)}
+.ielts-study textarea,.ielts-study input:not([type=checkbox]),.ielts-study audio,.ielts-study select{display:block;width:100%;margin:.5rem 0;line-height:1.5;min-width:0}
+.ielts-study table{width:100%;font-size:.94rem;border-collapse:collapse;line-height:1.5;font-variant-numeric:tabular-nums}
+.ielts-study :is(th,td){padding:.5rem .15rem;text-align:right;border-bottom:1px solid var(--line)}
+.ielts-study tr th:first-child{text-align:left}
+.ielts-launch.link-button{display:flex;justify-content:flex-start;gap:.85rem;width:100%;text-align:left}
+.ielts-launch svg{width:1.55rem;height:1.55rem;flex:none;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.ielts-launch span:last-child{display:none}
+@media(hover:hover){.ielts-study :is(.ielts-row,.ielts-opt):enabled:hover,.ielts-launch:hover{background:#95baff12;color:var(--blue)}}
+@media(max-width:360px){.ielts-study .ielts-row{gap:.45rem}.ielts-study table{font-size:.84rem}}
 /* Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name 'Dancing Script'.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
