@@ -945,6 +945,27 @@
   body #root .bg-slate-100:has(>button:disabled){background:var(--te-pane)!important}
  }
 }
+@media screen {
+ @layer thuanEnglish {
+  /* Reapply the study palette to translucent tool surfaces and dynamically created quote rows. */
+  body :is(#bottomFooter,#screenSetup .glass-card,#screenSetup .glass-card label,.fullscreen-modal,#userGuideModal>div,#quoteList .quote-edit-cell>div,.promo-section .promo-step-badge) {
+   background:var(--te-pane)!important;color:var(--te-text)!important;border-color:var(--te-line)!important;box-shadow:none!important
+  }
+  body :is(#screenSetup .glass-card label,#quoteList .quote-edit-cell>div,#quoteList .quote-promo-details,.fullscreen-modal .promo-step-badge.is-accent) {
+   background:var(--te-control)!important;color:var(--te-text)!important;border-color:var(--te-line)!important
+  }
+  body :is(#summaryTotalFinal,#quoteList .quote-promo-details summary,#quoteList .quote-promo-details summary span,#screenSetup h2){color:var(--te-text)!important}
+  body :is(#quoteList .quote-promo-details summary small,#quoteList .quote-promo-details summary svg,#fileName){color:var(--te-sub)!important}
+  body :is(.bg-red-100,.bg-red-50,.bg-rose-100,.bg-rose-50){background:#482538!important;color:#ffb4bc!important;border-color:#804051!important}
+  body :is(.bg-blue-200,.bg-indigo-200,.bg-cyan-200,.bg-sky-200,.promo-step-badge.is-accent){background:#1b375c!important;color:#acd3ff!important;border-color:#43668b!important}
+  body :is(.bg-teal-200,.bg-emerald-200,.bg-green-200){background:#123f3b!important;color:#a7f3d0!important;border-color:#306456!important}
+  body :is(.bg-amber-500,.bg-amber-100,.bg-orange-100,.bg-yellow-100){background:#624321!important;color:#fff2d2!important;border-color:#977242!important}
+  body #quoteList .quote-edit-cell :is(.bg-teal-200,.bg-emerald-200,.bg-blue-200,.bg-indigo-200){background:var(--te-control)!important;color:var(--te-blue)!important}
+  body :is(#btnExportMenu,#btnGuideStartQuote){background:var(--te-action)!important;color:white!important;box-shadow:none!important}
+  body :is(#searchList,#quoteList) [class*="bg-red-"],body :is(#searchList,#quoteList) [class*="bg-green-"]{display:inline-block;white-space:nowrap;vertical-align:middle}
+  body #screenMain #mainScroll>div.sticky{background:var(--te-pane)!important}
+ }
+}
 </style></head>
 <body class="lang-vi">
     <header class="appbar">
