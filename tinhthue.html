@@ -911,7 +911,41 @@
             border-color: #e2e8f0 !important;
         }
     </style>
-</head>
+<style id="te-tools">@media screen{
+ @layer thuanEnglish{
+  :root{--te-page:#0f172a;--te-pane:#152238;--te-control:#1a2a44;--te-line:#304461;--te-text:#f4f8ff;--te-sub:#b7c6dd;--te-blue:#8fbfff;--te-action:#2563eb;color-scheme:dark}
+  html,body,body.screen-main,body #root,#screenMain,#mainScroll,#screenSetup,.app-screen,.workspace{background:var(--te-page)!important;color:var(--te-text)!important;--surface:var(--te-pane);--ink:var(--te-text);--muted:var(--te-sub);--line:var(--te-line);--cyan:var(--te-blue)}
+  body :is(.appbar,.route-sitebar,#mainScroll>.sticky,.input-panel,.result-panel,.bg-white,.fullscreen-modal>div:first-child,.bg-slate-50,.bg-gray-50,.result-group,#quoteList>article,.promo-section,.quote-price-editor){background:var(--te-pane)!important;color:var(--te-text)!important;border-color:var(--te-line)!important;box-shadow:none!important}
+  body :is(.brand-copy strong,.route-brand strong,.panel-title,h1,.text-slate-950,.text-slate-900,.text-gray-900,.text-slate-800,.text-gray-800,.rate-preview strong,.breakdown strong,.method strong,.empty-state h3){color:var(--te-text)!important}
+  body :is(.language-button,.route-language button,.brand-copy small,.route-brand small,.status-note,.field-label,.field>label,.text-slate-700,.text-gray-700,.text-slate-600,.text-gray-600,.text-slate-500,.text-gray-500,.text-slate-400,.text-gray-400,.period span,.subtitle,.rate-preview span,.empty-state p,.hint,.intro p,.method,.breakdown,.note){color:var(--te-sub)!important}
+  body :is(.language-button[aria-pressed=true],.route-language button[aria-pressed=true],.route-home svg,.brand-mark,.select-wrap svg,.currency,.suggest,.eyebrow,.year,[class*="text-blue-"],[class*="text-indigo-"],[class*="text-sky-"],[class*="text-cyan-"]){color:var(--te-blue)!important}
+  body :is(.language-button[aria-pressed=true],.route-language button[aria-pressed=true])::after{background:var(--te-blue)!important}
+  body :is(.close-link,.route-close,.reset,.period,.bg-slate-100,.bg-gray-100,.bg-gray-200,.bg-slate-200,#btnOpenGuideMain,#btnOpenSetupManager,#btnOpenPromoManager,#btnOpenDiscountManager,#btnOpenBrandManager,#btnToggleView,#btnResetQuote,#btnBackToHome){background:var(--te-control)!important;color:var(--te-text)!important;border-color:var(--te-line)!important;box-shadow:none!important}
+  body :is(.border,.border-b,.border-t,.border-r,.border-l,.workspace,.input-panel,.result-panel,.breakdown,.method,.divide-y>*,.empty-state,.result-group){border-color:var(--te-line)!important}
+  body :is(.panel-step,.empty-icon,.rate-preview div,.bg-blue-50,.bg-blue-100,.bg-indigo-50,.bg-indigo-100,.bg-cyan-50,.bg-sky-50){background:#1a3153!important;color:var(--te-blue)!important;border-color:#395e90!important}
+  body :is([class*="text-emerald-"],[class*="text-green-"],[class*="text-teal-"],.success){color:#8ee4bf!important}
+  body :is(.bg-emerald-50,.bg-green-50,.bg-teal-50,.bg-emerald-100,.bg-green-100,.bg-teal-100){background:#153a37!important;border-color:#23544e!important;color:#8ee4bf!important}
+  body :is(.text-orange-600,.text-yellow-600,.text-amber-600,.text-amber-700,.text-orange-700,.text-amber-800,.text-orange-800,.bg-orange-50,.bg-amber-50,.bg-yellow-50){color:#ffd58f!important}
+  body :is(.bg-orange-50,.bg-yellow-50,.bg-amber-50){background:#3c3023!important}
+  body :is(.bg-red-50,.bg-rose-50){background:#402531!important}
+  body :is(.text-red-600,.text-rose-600,.text-red-500,.text-rose-500,.text-red-700,.text-rose-700,#btnResetQuote,.error){color:#ffa8b3!important}
+  body :is(input:not([type=radio]):not([type=checkbox]):not([type=file]):not([type=color]),textarea,select,option,.money,.select,#quoteList .cart-input,#quoteList .cart-input-text){background:var(--te-page)!important;color:var(--te-text)!important;border-color:#42597c!important;caret-color:var(--te-text)}
+  body :is(input,textarea)::placeholder{color:#99aec9!important;opacity:1}
+  body :is(.submit,.period input:checked+span,.bg-blue-600,.bg-indigo-600,.bg-blue-700,.bg-emerald-600,.bg-green-600,.bg-teal-600,#btnOpenSearch,.total-block){background:var(--te-action)!important;color:white!important;border-color:var(--te-action)!important;box-shadow:none!important}
+  body :is(.submit,.period input:checked+span,#btnOpenSearch,.total-block,.bg-blue-600,.bg-indigo-600,.bg-green-600,.bg-emerald-600) :is(span,strong,svg,i){color:white!important}
+  body :is(.submit,.reset,.route-close,.close-link,.money,.select,#btnOpenSearch,#btnToggleView,#btnResetQuote,#btnBackToHome){border-radius:12px!important}
+  body :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--te-blue)!important;outline-offset:2px}
+  @media(hover:hover){body :is(button,a):not(:disabled):hover{filter:brightness(1.14)}}
+ }
+}
+@media screen{
+ @layer thuanEnglish{
+  body #root button:disabled{background:var(--te-pane)!important;color:#99abc5!important;opacity:1!important;box-shadow:none!important}
+  body #root button:disabled:before{display:none!important}
+  body #root .bg-slate-100:has(>button:disabled){background:var(--te-pane)!important}
+ }
+}
+</style></head>
 <body class="lang-vi">
     <header class="appbar">
         <a id="brandHome" class="brand-link" href="index.html?lang=vi" aria-label="Về trang chủ Thuận Store">
