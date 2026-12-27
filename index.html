@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'sha256-0d3diF4bWrb9ivp1d/oZE1o4xKNpCHltyYjROtCp8vk=';style-src 'unsafe-inline';font-src 'self' data:;media-src 'self' data: blob:;worker-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'sha256-XOafua9w4F+ueHOky0MfMwJSp1GulMh1kXdVLzOPcYo=';style-src 'unsafe-inline';font-src 'self' data:;media-src 'self' data: blob:;worker-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
 <title>Thuận English</title>
 <meta name="description" content="Học tiếng Anh mỗi ngày qua hội thoại, bài nghe, phát âm và từ vựng.">
 <link rel="icon" href="/english/icon.png"><link rel="apple-touch-icon" href="/english/icon.png"><link rel="license" href="/te-notices.txt">
@@ -360,12 +360,48 @@ const studyVoice=(()=>{
    if(ctx.state!=='running')ctx.resume().catch(()=>{});
   }catch{}
  }
+ // The emergency Web Audio route lacks preservesPitch. Overlap short, correlated
+ // speech windows at the requested tempo, keeping the original sample rate.
+ function tempo(input,rate){
+  if(rate===1)return input;
+  const sr=input.sampleRate,hop=Math.round(sr*.022),windowSize=2*hop;
+  const length=Math.round(input.length/rate);
+  if(length<windowSize||input.length<windowSize)return input;
+  const output=ctx.createBuffer(input.numberOfChannels,length,sr);
+  const src=[],dst=[];
+  for(let k=0;k<input.numberOfChannels;k++){
+   src.push(input.getChannelData(k));dst.push(output.getChannelData(k));
+   dst[k].set(src[k].subarray(0,windowSize));
+  }
+  const bound=input.length-windowSize,radius=Math.round(sr*.009);
+  const step=Math.max(1,Math.floor(sr/12000)),stride=Math.max(step,Math.floor(sr/6000));
+  for(let pos=hop;pos<length-hop;pos+=hop){
+   const target=Math.min(bound,Math.round(pos*rate));
+   let best=target,score=-Infinity;
+   const top=Math.min(bound,target+radius);
+   for(let from=Math.max(0,target-radius);from<=top;from+=step){
+    let dot=0,a=0,b=0;
+    for(let i=0;i<hop;i+=stride){
+     const v=src[0][from+i],w=dst[0][pos+i];
+     dot+=v*w;a+=v*v;b+=w*w
+    }
+    const similarity=dot/Math.sqrt(1e-16+a*b)-.025*Math.abs(target-from)/radius;
+    if(similarity>score){score=similarity;best=from}
+   }
+   for(let k=0;k<src.length;k++){
+    const head=src[k],out=dst[k];
+    for(let i=0;i<hop;i++)out[pos+i]+=(head[best+i]-out[pos+i])*(i/hop);
+    out.set(head.subarray(best+hop,best+Math.min(windowSize,length-pos)),pos+hop)
+   }
+  }
+  return output
+ }
  function clean(c){
   clearTimeout(c.timer);
   if(c.source){c.source.onended=null;try{c.source.stop();c.source.disconnect()}catch{}c.source=null}
   if(c.player){
    const p=c.player;c.player=null;
-   p.onended=p.onerror=p.onplaying=null;
+   p.onended=p.onerror=p.onplaying=p.ontimeupdate=null;
    p.pause();p.removeAttribute('src');p.load();
   }
   if(c.url){
@@ -402,6 +438,7 @@ const studyVoice=(()=>{
   const finish=ok=>{if(!live())return;current=null;clean(c);done(ok)};
   function speak(){
    if(!live()||c.tts)return;
+   if(c.player?.currentTime>0.04||c.offset>0)return finish(false);
    c.tts=true;c.file=false;clean(c);
    const synth=getSynth();
    if(!synth||!window.SpeechSynthesisUtterance)return finish(false);
@@ -464,14 +501,17 @@ const studyVoice=(()=>{
   c.speak=speak;
   if(!load){speak();return true}
   unlock();
-  c.guard=()=>{clearTimeout(c.timer);c.timer=setTimeout(()=>{if(live()&&!c.paused)speak()},10500)};
+  c.guard=()=>{clearTimeout(c.timer);c.timer=setTimeout(()=>{
+   if(live()&&!c.paused){if(c.player)fallback();else speak()}
+  },10500)};
   c.startSource=()=>{
    if(!live()||c.tts||c.paused)return;
    if(c.offset>=c.buffer.duration)return finish(true);
    try{
     const s=c.source=ctx.createBufferSource();s.buffer=c.buffer;
     s.connect(ctx.destination);s.onended=()=>{if(c.source===s)finish(true)};
-    c.start=ctx.currentTime;s.start(0,c.offset);clearTimeout(c.timer)
+    c.start=ctx.currentTime;s.start(0,c.offset);clearTimeout(c.timer);
+    c.timer=setTimeout(()=>{if(c.source===s&&live())finish(false)},Math.ceil((c.buffer.duration-c.offset)*1000)+2500)
    }catch{speak()}
   };
   async function fallback(){
@@ -482,10 +522,12 @@ const studyVoice=(()=>{
     if(!ctx)throw Error();
     await ctx.resume();
     if(!live()||c.tts)return;
-    c.buffer=await ctx.decodeAudioData(c.bytes.slice(0));
+    const decoded=await ctx.decodeAudioData(c.bytes.slice(0));
+    if(!live()||c.tts)return;
+    c.buffer=tempo(decoded,rate);
     if(ctx.state!=='running')throw Error();
     c.startSource()
-   }catch{if(live()&&!c.paused)speak();else c.decoding=false}
+   }catch{c.decoding=false;if(!live())return;if(c.paused)c.missing=true;else speak()}
   }
   c.startPlayer=()=>{
    const p=c.player;
@@ -506,7 +548,14 @@ const studyVoice=(()=>{
    const p=c.player=element??=new Audio();
    c.url=URL.createObjectURL(new Blob([bytes],{type:'audio/mp4'}));
    p.defaultPlaybackRate=rate;p.preservesPitch=true;p.webkitPreservesPitch=true;
-   p.onplaying=()=>{if(live()&&c.player===p){clearTimeout(c.timer);if(c.paused)p.pause()}};
+   let last=0;
+   const watch=()=>{
+    if(!live()||c.paused||c.player!==p)return;
+    clearTimeout(c.timer);
+    c.timer=setTimeout(()=>{if(live()&&!c.paused&&c.player===p)fallback()},6500)
+   };
+   p.onplaying=()=>{if(live()&&c.player===p){if(c.paused)p.pause();else watch()}};
+   p.ontimeupdate=()=>{if(p.currentTime>last){last=p.currentTime;watch()}};
    p.onended=()=>{if(live()&&c.player===p)finish(true)};
    p.onerror=()=>{if(live()&&c.player===p)fallback()};
    p.src=c.url;p.playbackRate=rate;

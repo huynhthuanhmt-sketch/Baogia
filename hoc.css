@@ -8,9 +8,10 @@ button.correct{background:#153e38;border-color:#34825b;color:#94f2c0}button.inco
 
 /* Focused tutor presentation; other speaking practice keeps its existing layout. */
 .tutor-session .card{padding:18px;gap:12px}.tutor-practice h2{font-size:1.08rem}.tutor-practice textarea{min-height:78px}.tutor-practice .practice-score{font-size:.88rem;font-weight:700;color:var(--teal)}.tutor-session summary{min-height:44px;display:flex;align-items:center;overflow-wrap:anywhere}.tutor-session p{overflow-wrap:anywhere}
-.tutor-practice .row>button.primary{position:fixed;bottom:112px;bottom:calc(112px + env(safe-area-inset-bottom));left:18px;right:18px;z-index:31;min-height:52px;box-shadow:none}.tutor-session+details{margin-bottom:168px}@media(min-width:700px){.tutor-practice .row>button.primary{left:50%;right:auto;transform:translateX(-50%);width:650px;max-width:95%}}
-
-.tutor-practice textarea,.tutor-practice .stack,.tutor-practice .notice{scroll-margin-bottom:180px}
+ .tutor-practice .row>button.primary{position:static;min-height:44px;max-width:100%;flex:0 1 auto;box-shadow:none}
+.tutor-practice .row>button.primary.symbol{width:44px}
+.tutor-session+details{margin-bottom:1.2rem}
+.tutor-practice textarea,.tutor-practice .stack,.tutor-practice .notice{scroll-margin-bottom:6rem}
 
 
 
@@ -248,6 +249,8 @@ button.tool-action{display:flex;gap:12px;align-items:center;justify-content:flex
 #screen .course-loader{display:grid;justify-items:center;align-content:center;min-height:calc(100vh - 162px);min-height:calc(100dvh - 162px);gap:1rem}
 #screen .course-loader progress{max-width:60%;accent-color:#8bbdff}
 #screen .course-loader+.course-frame{position:absolute;inset:0;pointer-events:none}
+
+.tutor-practice .practice-score.review-cue{color:inherit}
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color-scheme:dark;--base:#0f172a;--accent:#2563eb;--blue:#90bfff;--line:#2e405b;--muted:#bac9dc;--navy:#f4f8ff;--surface:#192941;background:var(--base);scroll-padding-block:78px 110px}
 :root.large{font-size:18px}
 [hidden]{display:none!important}
@@ -479,10 +482,7 @@ button.newLesson-link{background:#233555;color:#ffda95;border-color:transparent}
 .ear-guide{margin:.45rem 0 .7rem}
 .ielts-study :is(.ear-guide,.ear-panel,.listening-notes .read-question) .ielts-more{margin:.28rem 0;padding:0;background:transparent;box-shadow:none;border:0}
 .ielts-study :is(.ear-guide,.ear-panel,.listening-notes .read-question) .ielts-more>summary{min-height:44px;cursor:pointer;padding:.65rem 0}
-.ear-panel .ear-tabs,.ear-panel .ear-audio{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-.ear-panel .ear-tabs{border-bottom:1px solid var(--line)}
-.ear-panel .ear-tabs button{border-radius:0;min-height:44px;padding:.5rem .38rem;flex:1 1 auto}
-.ear-panel .ear-tabs [aria-pressed=true]{box-shadow:inset 0 -2px var(--blue);font-weight:700}
+.ear-panel .ear-audio{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 .ear-panel .ear-audio .quiet{padding:.6rem .5rem;min-height:44px}
 .ear-panel .ear-check{margin:.9rem 0}
 .ear-panel .ear-feedback{padding-bottom:1rem}
@@ -506,6 +506,47 @@ button.newLesson-link{background:#233555;color:#ffda95;border-color:transparent}
 .ielts-study .ear-transfer .speech-row[aria-pressed=true]{color:var(--blue);font-weight:650}
 .ear-transfer .ear-explain{scroll-margin-block:5rem 1.5rem}
 .ear-transfer .ear-explain blockquote{margin:.45rem 0;padding-inline-start:.85rem;border-inline-start:2px solid var(--line)}
+
+.ear-panel.ear-repair .ear-audio{gap:.18rem}.ear-panel.ear-repair .ear-audio button{padding-inline:clamp(.38rem,2.6vw,.8rem);min-height:44px}.ear-repair .ear-turn{margin-block:1rem}
+.ear-repair .ear-turn p{margin-block:.2rem}
+.ear-repair .ear-step{justify-content:flex-end;margin-top:.5rem}
+.ear-repair .ear-step button:first-child:not(:only-child){margin-right:auto}
+.ear-repair .ear-explain:not(:empty){padding-top:.8rem}
+
+.ielts-study .guided-dialogue [hidden]{display:none!important}
+.ielts-study .guided-dialogue .speech-heading{margin:0 0 1rem;gap:.2rem}
+.ielts-study .guided-dialogue .speech-heading button{background:none;border:0;color:var(--blue);box-shadow:none;min-height:44px}
+.guided-dialogue .speech-heading .ielts-back{width:auto}
+.guided-dialogue h1{font-size:1.45rem;line-height:1.25;margin:.26rem 0 1rem}
+.guided-dialogue .speech-quiz h2,.guided-dialogue .speech-practice h2{font-size:1.05rem;margin:1rem 0 .5rem}
+.ielts-study .guided-dialogue .lab-choice{display:block;width:100%;text-align:left;background:none;color:inherit;min-height:50px;margin:0;padding:.7rem .1rem;line-height:1.45;font-weight:500;border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none}
+.ielts-study .guided-dialogue .speech-practice,.ielts-study .guided-dialogue .speech-answer{border:none;padding:0;scroll-margin-top:5rem}
+.ielts-study .guided-dialogue [role=group]:focus{outline:none}
+.guided-dialogue .speech-hint:empty{display:none}
+.guided-dialogue .speech-hint{margin:.85rem 0;line-height:1.5}
+.guided-dialogue .speech-take{margin:.4rem 0}
+.guided-dialogue .speech-take button{min-height:44px}
+.ielts-study .guided-dialogue .translation{line-height:1.45}
+@media(hover:hover){.ielts-study .guided-dialogue .lab-choice:hover{background:var(--surface);color:var(--blue)}}
+.guided-dialogue .speech-answer .speech-take button,.guided-dialogue .speech-answer:not([hidden])~.speech-alt{display:none}
+.guided-dialogue .speech-answer .speech-take audio:not([hidden]){display:block}
+
+.ielts-study .ielts-extra[hidden],.ielts-study .ear-audio [hidden]{display:none!important}
+.ielts-study .course-start{padding-top:.2rem;margin-block:.5rem 1rem}
+.ielts-study .course-start .quiet{background:none;border:none;box-shadow:none;min-height:44px;width:100%;color:var(--blue)}
+.ielts-study .ielts-collection button.speech-row{border-radius:0;min-height:52px}
+.ielts-study .course-toggle::after{content:'+';font-weight:500;font-size:1.25em}
+.ielts-study [aria-expanded=true]>.course-toggle::after{content:'−'}
+.ielts-study .ielts-extra .reader-link{margin:0}
+.ielts-study .ear-panel .ear-lesson-title{display:flex;gap:.3rem .9rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ielts-study .ear-panel .ear-lesson-title h2{margin:.35rem 0;font-size:1.25rem;line-height:1.3}
+.ielts-study .ear-panel select.ear-tabs{font:inherit;min-height:46px;max-width:100%;width:auto;color:inherit;background:var(--surface);border:1px solid var(--line);padding-inline:.5rem}
+.ielts-study .ear-panel select.ear-tabs option{background:var(--surface)}
+
+.ielts-study .listen-first .read-correction:empty,.ielts-study>.ielts-more[hidden]{display:none!important}
+.ielts-study .listen-first .ielts-more,.ielts-study>.ielts-more{padding:0;background:transparent;box-shadow:none;border:none;border-radius:0}
+.ielts-study .listen-first .ielts-more>summary,.ielts-study>.ielts-more>summary{min-height:44px}
+.ielts-study .listen-first .row{display:flex;align-items:center;gap:.65rem;margin:.5rem 0;flex-wrap:wrap}
 /* Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name 'Dancing Script'.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
