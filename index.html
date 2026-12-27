@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'sha256-pws6JKhpw/QX57md/fOUGSdtzB/kjm54tAqisZRP2jk=';style-src 'unsafe-inline';font-src 'self' data:;media-src 'self' data: blob:;worker-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'sha256-0d3diF4bWrb9ivp1d/oZE1o4xKNpCHltyYjROtCp8vk=';style-src 'unsafe-inline';font-src 'self' data:;media-src 'self' data: blob:;worker-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
 <title>Thuận English</title>
 <meta name="description" content="Học tiếng Anh mỗi ngày qua hội thoại, bài nghe, phát âm và từ vựng.">
 <link rel="icon" href="/english/icon.png"><link rel="apple-touch-icon" href="/english/icon.png"><link rel="license" href="/te-notices.txt">
@@ -89,7 +89,7 @@ body:not(.study) main{
 #home h1 span{background:none;color:#87c5ff}
 #home .home-links{display:contents}
 #home .tool-links{grid-area:1/2;justify-content:flex-end;gap:1.7rem}
-#home .learning-links{grid-area:4/1;gap:1.7rem;margin-top:clamp(21px,2.4vw,42px);padding-bottom:1.7rem}
+#home .learning-links{grid-area:4/1;gap:1.7rem;margin-top:clamp(21px,2.4vw,42px);padding-bottom:0}
 #home .home-links a.expand,#home #newLesson{
  min-height:46px;min-width:46px;padding:4px 0;gap:10px;font-size:.93rem;
  line-height:1.4;display:inline-flex;flex-direction:row;justify-content:center;
@@ -106,9 +106,9 @@ body:not(.study) main{
 #home .preview{grid-area:3/1;margin:0;align-self:end;position:relative;max-width:37rem}
 #home #sample{display:flex;align-items:flex-start;flex-direction:column;gap:1.45rem;border:0;text-align:left;padding:0;max-width:100%;background:none}
 #sample .cue-player{gap:12px;color:var(--blue-glass);font-size:.94rem;min-height:48px;font-weight:650;letter-spacing:.01em}
-#home #sound{width:46px;height:46px;flex-basis:46px;color:#9be7ff;background:linear-gradient(135deg,#214775,#0c2848);box-shadow:inset 0 0 0 1px #5ecbff60;transition:background .2s,color .2s}
-#home #sample:is(:hover,:focus-visible,.playing) #sound{color:#fff;background:#176cdf}
-#home #sound svg{width:23px;height:23px}
+#home #sound{width:26px;height:30px;flex-basis:26px;color:#8edcff;background:transparent;box-shadow:none;border-radius:0;transition:color .2s}
+#home #sample:is(:hover,:focus-visible,.playing) #sound{color:#fff;background:transparent}
+#home #sound svg{width:26px;height:26px}
 #sample .phrase-wave{display:flex;align-items:center;gap:3px;height:30px}
 .phrase-wave i{display:block;width:2px;height:var(--h);border-radius:4px;background:linear-gradient(#6be5ff,#4994ff)}
 #sample.playing .phrase-wave i{animation:word-wave .55s var(--delay) ease-in-out infinite alternate}
@@ -122,43 +122,39 @@ body:not(.study) main{
 #home .preview p{font-size:clamp(1.05rem,1.53vw,1.44rem);line-height:1.55;margin:1rem 0 0;letter-spacing:-.012em;color:#b8cbe2;text-wrap:pretty}
 .study-status{gap:1rem;font-size:.92rem}
 #home #newLesson{margin:12px 0 0;color:#9be8da}
-/* A single square defines the orbit. Each icon, not its label, is centered on that orbit. */
+/* A single square defines the orbit. Each icon and caption form one centered, upright unit. */
 .wheel{
  grid-area:2/2/6/3;position:relative;align-self:center;justify-self:center;
  width:min(100%,77svh,41rem);width:round(down,min(100%,77svh,41rem),2px);aspect-ratio:1;isolation:isolate;
- --rim:clamp(52px,5vw,68px);--size:clamp(58px,5.75vw,84px);
+ --rim:clamp(56px,5vw,74px);--size:clamp(62px,5.75vw,84px);
  --time:104s;--run:running;--delay:1.55s;
  container-type:inline-size;
 }
-@keyframes te-orbit{
- from{transform:translate(-50%,-50%) rotate(var(--at)) translateY(var(--travel)) rotate(calc(0deg - var(--at)))}
- to{transform:translate(-50%,-50%) rotate(calc(360deg + var(--at))) translateY(var(--travel)) rotate(calc(-360deg - var(--at)))}
-}
+/* One inherited phase drives all six positions. */
+@property --te-phase{syntax:"<angle>";inherits:true;initial-value:0deg}
+@keyframes te-orbit{from{--te-phase:0deg}to{--te-phase:360deg}}
 #home #tracks{
  position:absolute;inset:var(--rim);display:block;overflow:visible;margin:0;padding:0;z-index:2;pointer-events:none;
- --travel:calc(var(--rim) - 50cqi);
+ --travel:calc(var(--rim) - 50cqi);--te-phase:0deg;
+ animation:te-orbit var(--time) var(--delay) linear infinite;animation-play-state:var(--run)
 }
 #home #tracks .satellite{
- --tint:#7ad3ff;position:absolute;display:grid;place-items:center;pointer-events:auto;
+ --heading:calc(var(--at) + var(--te-phase));--tint:#7ad3ff;
+ position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto;
  top:50%;left:50%;width:var(--size);height:var(--size);min-width:0;min-height:0;
- transform:translate(-50%,-50%) rotate(var(--at)) translateY(var(--travel)) rotate(calc(0deg - var(--at)));transform-origin:center;
- border:0;padding:0;margin:0;gap:0;background:transparent;box-shadow:none;border-radius:50%;text-decoration:none;
- color:var(--tint);font:inherit;letter-spacing:normal;
- animation:te-orbit var(--time) var(--delay) linear infinite;animation-play-state:var(--run);
+ transform:translate(-50%,-50%) rotate(var(--heading)) translateY(var(--travel)) rotate(calc(0deg - var(--heading)));
+ transform-origin:center;border:0;padding:0;margin:0;gap:clamp(3px,1.04cqi,6px);
+ background:transparent;box-shadow:none;border-radius:8px;text-decoration:none;
+ color:var(--tint);font:inherit;letter-spacing:normal;isolation:isolate;
 }
-#home #tracks .satellite:before{
- content:"";position:absolute;inset:0;border-radius:inherit;
- background:linear-gradient(150deg,#173657,#09152e 80%);
- background:linear-gradient(145deg,color-mix(in srgb,var(--tint) 21%,#0b1f41),#0a1834 82%);
- border:1px solid #609be681;border-color:color-mix(in srgb,var(--tint) 56%,#0c1737);
- box-shadow:inset 0 1px 0 #c9edff0f;
- transition:box-shadow .22s,filter .22s;
-}
-#home #tracks .satellite svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:calc(var(--size)*.47);height:calc(var(--size)*.47);color:inherit;stroke-width:1.7}
+#home #tracks .satellite svg{width:calc(var(--size)*.58);height:calc(var(--size)*.58);flex:none;color:inherit;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke:currentColor}
+#home #tracks .satellite .ink{fill:currentColor;fill-opacity:.15;transition:fill-opacity .18s}
+#home #tracks .satellite .accent{stroke-width:1.78;stroke:#e0f3ff}
+#home #tracks .satellite:focus-visible{outline:2px solid #97d9ff;outline-offset:6px}
 #home #tracks .satellite span{
- position:absolute;top:100%;left:50%;transform:translateX(-50%);padding:6px 0 1px;text-align:center;
- font-size:clamp(.83rem,1.13vw,18px);line-height:1.35;color:#e9f3ff;white-space:nowrap;font-weight:650;
- transition:color .2s;
+ flex:none;display:block;padding:0;text-align:center;
+ font-size:clamp(.83rem,1.13vw,18px);line-height:1.25;color:#ecf4ff;white-space:nowrap;font-weight:620;
+ transition:color .18s;
 }
 #home #tracks .listen{--at:0deg;--tint:#54e4f6}
 #home #tracks .word{--at:60deg;--tint:#ffd690}
@@ -166,8 +162,16 @@ body:not(.study) main{
 #home #tracks .speak{--at:180deg;--tint:#ff9ab0}
 #home #tracks .tutor{--at:240deg;--tint:#53e4ba}
 #home #tracks .talk{--at:300deg;--tint:#77adff}
-#home #tracks .satellite:is(:hover,:focus-visible,:active):before{filter:brightness(1.32);box-shadow:0 0 0 2px var(--tint),0 0 32px color-mix(in srgb,var(--tint) 27%,transparent)}
+#home #tracks .satellite:is(:hover,:focus-visible,:active) .ink{fill-opacity:.38}
 #home #tracks .satellite:is(:hover,:focus-visible,:active) span{color:var(--tint)}
+
+/* Fallback for engines without typed custom properties. */
+#home .legacy-turn #tracks{animation:none}
+#home .legacy-turn .satellite{animation:te-legacy var(--time) var(--delay) linear infinite;animation-play-state:var(--run)}
+@keyframes te-legacy{
+ from{transform:translate(-50%,-50%) rotate(var(--at)) translateY(var(--travel)) rotate(calc(0deg - var(--at)))}
+ to{transform:translate(-50%,-50%) rotate(calc(360deg + var(--at))) translateY(var(--travel)) rotate(calc(-360deg - var(--at)))}
+}
 
 /* Keep the label stationary, including while the lesson is loading. */
 #home #begin{
@@ -175,19 +179,34 @@ body:not(.study) main{
  --cw:clamp(112px,38cqi,176px);--ch:clamp(46px,13cqi,54px);
  width:var(--cw);height:var(--ch);min-height:44px;
  padding:0 6px;margin:0;display:grid;place-items:center;line-height:1.24;
- border:0;border-radius:clamp(12px,3.6cqi,16px);color:white;
- font-size:clamp(14px,4.33cqi,19px);font-weight:650;letter-spacing:-.01em;
- background:linear-gradient(180deg,#186bef,#1259d4);
- box-shadow:inset 0 1px 0 #ffffff38,0 4px 16px #0051c933;
- transition:filter .16s ease,box-shadow .2s ease;
+ border:0;border-radius:8px;box-shadow:none;background:transparent;color:#e6f6ff;
+ font-size:clamp(15px,4.95cqi,25px);font-weight:580;letter-spacing:-.014em;
 }
-#beginText{text-wrap:balance}
-#home #begin:focus-visible{outline:3px solid #9de1ff;outline-offset:4px}
+#home #begin:before{
+ content:"";position:absolute;inset:-80% -28%;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse closest-side,#288dff30,transparent);
+ transition:opacity .2s;opacity:.86;
+}
+#home #beginText{position:relative;text-wrap:balance;transition:color .2s}
+#home #beginText:after{
+ content:"";position:absolute;bottom:-.39em;height:1.5px;inset-inline:8%;
+ background:linear-gradient(90deg,transparent,#3ebaff 29%,#96eaff 50%,#5193ff 71%,transparent);
+ filter:drop-shadow(0 0 5px #4bcbff99);
+ transition:transform .2s,opacity .2s;
+}
+#home #begin:focus-visible{outline:2px solid #9de1ff;outline-offset:4px}
 @media(hover:hover) and (pointer:fine){
- #home #begin:hover{filter:brightness(1.08);box-shadow:inset 0 1px 0 #ffffff40,0 5px 20px #0468fe52}
+ #home #begin:hover #beginText{color:#fff}
+ #home #begin:hover:before{opacity:1}
+ #home #begin:hover #beginText:after{transform:scaleX(1.18)}
 }
-#home #begin:active{filter:brightness(.89);transition-duration:70ms}
+#home #begin:active #beginText{color:#96dcff}
+#home #begin:active #beginText:after{transform:scaleX(.86)}
 #home #begin:disabled{font-size:clamp(12px,3.8cqi,16px)}
+#home #begin:disabled #beginText:after{opacity:0}
+@media(prefers-reduced-motion:reduce){
+ #home #begin:before,#home #begin #beginText:after{transition:none;transform:none}
+}
 #home #motion{position:absolute;right:0;top:0;width:44px;height:44px;min-height:44px;border-radius:50%;color:#9ab6d7;background:none;border:0;padding:0;z-index:3}
 #motion svg{width:20px;height:20px;stroke-width:2.5}
 #motion:hover{color:#fff}
@@ -219,8 +238,8 @@ body:not(.study) main{
  #home .preview{grid-area:2/1/3/-1;align-self:center;justify-self:center;margin:clamp(10px,2svh,24px) 0 clamp(8px,2svh,22px);text-align:center}
  #home #sample{align-items:center;text-align:center;gap:.59rem;margin:auto}
  #sample .cue-player{min-height:44px;gap:10px;font-size:.86rem}
- #home #sound{width:37px;height:37px;flex-basis:37px}
- #home #sound svg{width:20px;height:20px}
+ #home #sound{width:22px;height:28px;flex-basis:22px}
+ #home #sound svg{width:22px;height:22px}
  #sample [lang]{font-size:clamp(1.48rem,7.3vw,2.55rem);line-height:1.21}
  #sample [data-length=long]{font-size:clamp(1.26rem,5.65vw,2rem)}
  #home .preview p{font-size:clamp(.95rem,4vw,1.14rem);margin-top:.4rem;line-height:1.45;text-wrap:balance}
@@ -230,7 +249,7 @@ body:not(.study) main{
  #home .learning-links a.expand{font-size:clamp(.8rem,3.36vw,.95rem);gap:6px}
  #home .learning-links a+a:before{display:none}
  #home .learning-links svg{width:20px;height:20px}
- #home #tracks .satellite span{font-size:clamp(.76rem,3.28vw,17px);padding-top:4px}
+ #home #tracks .satellite span{font-size:clamp(.76rem,3.28vw,17px);}
 }
 @media(max-width:367px){
  #home .tool-links{gap:0}
@@ -265,10 +284,10 @@ body:not(.study) main{
 @container (max-width:420px){
  #home #tracks{--rim:clamp(37px,calc(16.5cqi - 12px),55px);--size:clamp(44px,14.8cqi,60px)}
  #home #begin{--cw:clamp(96px,calc(65cqi - 98px),38cqi);padding-inline:3px}
- #home #tracks .satellite span{padding-top:4px;line-height:1.25;font-size:min(15px,max(.76rem,3.6cqi))}
+ #home #tracks .satellite span{font-size:min(15px,max(.76rem,3.6cqi))}
 }
 @container (max-width:333px){
- #home #tracks .satellite span{padding-top:3px;line-height:1.25;font-size:min(14px,max(.74rem,3.95cqi))}
+ #home #tracks .satellite span{font-size:min(14px,max(.74rem,3.95cqi))}
  #home #tracks{--rim:38px;--size:44px}
  #home #begin{--ch:44px}
 }
@@ -277,7 +296,7 @@ body:not(.study) main{
  #home #begin{width:round(nearest,var(--cw),2px);height:round(nearest,var(--ch),2px)}
  #home #tracks{inset:round(nearest,var(--rim),1px);--travel:calc(round(nearest,var(--rim),1px) - 50cqi)}
  #home #tracks .satellite{width:round(nearest,var(--size),2px);height:round(nearest,var(--size),2px)}
- #home #tracks .satellite svg{width:round(nearest,calc(var(--size)*.47),2px);height:round(nearest,calc(var(--size)*.47),2px)}
+ #home #tracks .satellite svg{width:round(nearest,calc(var(--size)*.58),2px);height:round(nearest,calc(var(--size)*.58),2px)}
 }
 
 </style><link rel="manifest" href="/hoc.webmanifest"></head><body>
@@ -292,7 +311,7 @@ body:not(.study) main{
    </div>
    <div class="wheel" role="group" aria-label="Chọn bài học">
     <button id="begin" class="start"><span id="beginText">Học từ đầu</span></button>
-    <div id="tracks"><a href="/hoc#tutor" class="satellite tutor"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M2 10V6a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H8l-4 3v-3a3 3 0 0 1-2-3Zm5-1.5h5M20 8a3 3 0 0 1 2 3v5a3 3 0 0 1-2 3v3l-4-3h-5a3 3 0 0 1-2.8-2"/></svg><span>Hội thoại</span></a><a href="/hoc#ielts" class="satellite ielts"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5zM6 11.2V17q6 4 12 0v-5.8M22 9v7"/></svg><span>IELTS</span></a></div>
+    <div id="tracks"><a href="/hoc#tutor" class="satellite tutor"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M24 14.6v-4C24 6.4 20.5 4 15.3 4h-3.4C6 4 3 7.2 3 12v1.4c0 2.6 1.3 4.6 3.9 6l-.5 4.8 5.4-3.5h3.8"/><path class="ink" d="M19 14h4.5c3.3 0 5.8 2.6 5.8 5.8v.4c0 2.2-1 4-3.1 5.1l.3 3.5-4.7-2.8H19a5.9 5.9 0 0 1-5.9-5.9v-.2A5.9 5.9 0 0 1 19 14Z"/><path class="accent" d="M8.2 10.2h9M8.2 14h2.7M18 19.9h.1m3 0h.1m3 0h.1"/></svg><span>Hội thoại</span></a><a href="/hoc#ielts" class="satellite ielts"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7.5 16.5V23c5.7 4.2 11.3 4.2 17 0v-6.5"/><path class="ink" d="M2 11.8 16 5l14 6.8-14 6.9Z"/><path class="accent" d="M16 11.8 28.4 13v7.8m0 2v1.8"/></svg><span>IELTS</span></a></div>
     <button type="button" id="motion" aria-controls="tracks" aria-label="Dừng xoay" title="Dừng xoay">
      <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2-5M3 4v5h5"/></svg>
     </button>
@@ -314,9 +333,9 @@ const urls={"talk":"te-talk-fe98f47557.json","listen":"te-listen-1583f62c67.json
 const $=id=>document.getElementById(id);
 const names={talk:'Mẫu câu',listen:'Luyện nghe',speak:'Phát âm',word:'Từ vựng'};
 const paths={
- talk:'M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h8M8 12h8M8 16h5',
+ talk:'M20 13a4 4 0 0 1-4 4H9l-6 4V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v6zM7 8h9M7 12h6',
  listen:'M3 14v-2a9 9 0 0 1 18 0v2M3 13h3a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z',
- speak:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6',
+ speak:'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4',
  word:'M12 6C9 4 5 3.5 2 4v15c3-.5 7 0 10 2 3-2 7-2.5 10-2V4c-3-.5-7 0-10 2v15',
  prev:'M15 5 8 12l7 7',back:'M20 12H4m7-7-7 7 7 7',list:'M4 6h.2M4 12h.2M4 18h.2M8 6h12M8 12h12M8 18h12',close:'m6 6 12 12M6 18 18 6',
  volume:'M11 4 5 9H2v6h3l6 5zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12',stop:'M6 6h12v12H6z'
@@ -589,7 +608,7 @@ function list(){
 function catalog(){
  stop();$('catalog').hidden=false;$('practice').hidden=true;$('picker').replaceChildren(icon('close'));$('picker').setAttribute('aria-label','Đóng danh sách');limit=50;list();scrollTo(0,0)
 }
-for(const k of Object.keys(names)){const b=btn('track','',()=>k==='word'?location.assign('/hoc#vocabulary'):start(k));b.classList.add('satellite',k);b.append(icon(k),el('span','',names[k]));$('tracks').append(b)}
+for(const k of Object.keys(names)){const b=btn('track','',()=>k==='word'?location.assign('/hoc#vocabulary'):start(k));b.classList.add('satellite',k);b.insertAdjacentHTML('afterbegin',{"talk":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 23.5h23M4 28h14\"/><path class=\"ink\" d=\"M5 18.5V15q0-6.5 6.3-10.5l1.6 2.4Q9 10 9 12.8h4v5.7ZM18.5 18.5V15q0-6.5 6.3-10.5l1.6 2.4Q22.5 10 22.5 12.8h4v5.7Z\"/></svg>","listen":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.8 18.8v-3.5a12.2 12.2 0 0 1 24.4 0v3.5\"/><path class=\"ink\" d=\"M9.8 17v8.3q0 2.7-2.6 2.4a4.7 4.7 0 0 1-4-4.5v-4A4.6 4.6 0 0 1 7.7 15q2.1 0 2.1 2ZM22.2 17v8.3q0 2.7 2.6 2.4a4.7 4.7 0 0 0 4-4.5v-4a4.6 4.6 0 0 0-4.5-4.2q-2.1 0-2.1 2Z\"/><path class=\"accent\" d=\"M13.6 18.9v3.9M18.4 17v7.7\"/></svg>","speak":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 15.6a10 10 0 0 0 20 0M16 25.6V29m-5 0h10\"/><path class=\"ink\" d=\"M10.8 8.2a5.2 5.2 0 0 1 10.4 0v7.6a5.2 5.2 0 0 1-10.4 0Z\"/><path class=\"accent\" d=\"M11 9h3.6M11 13h3.6M11 17h3.6\"/></svg>","word":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M16 8v20C12 24.8 8.6 24.5 3 25V5.2Q10 4 16 8Zm0 0q6-4 13-2.8V25c-5.6-.5-9-.2-13 3\"/><path class=\"ink\" d=\"M16 8Q22 4 29 5.2V25c-5.6-.5-9-.2-13 3Z\"/><path class=\"accent\" d=\"M7.5 11a13 13 0 0 1 4.5 1M7.5 16a13 13 0 0 1 4.5 1M24.7 5v9l-2.2-1.6-2.2 2V6\"/></svg>"}[k]);b.append(el('span','',names[k]));$('tracks').append(b)}
 $('sound').append(icon('volume'));const dailyLines=[["Sorry, could you say that one more time?","Xin lỗi, bạn có thể nói lại một lần nữa không?",["hoc-7ada02cfcb476.bin",0,21304]],["Could you slow down a little, please?","Bạn có thể nói chậm lại một chút được không?",["hoc-7ada02cfcb476.bin",21304,19103]],["I didn't quite catch the last part.","Tôi chưa nghe rõ phần cuối.",["hoc-7ada02cfcb476.bin",40407,19753]],["I'm still learning English, so I may need a moment.","Tôi vẫn đang học tiếng Anh nên có thể cần một chút thời gian.",["hoc-7ada02cfcb476.bin",60160,25054]],["Could you write that down for me?","Bạn có thể viết điều đó ra giúp tôi không?",["hoc-ea9c8343d7a2c.bin",408512,17837]],["Can you show me what you mean?","Bạn có thể chỉ cho tôi xem ý bạn là gì không?",["hoc-7ada02cfcb476.bin",85214,17257]],["Let me make sure I got that right.","Để tôi xác nhận xem mình hiểu đúng chưa.",["hoc-7ada02cfcb476.bin",102471,19025]],["How do you spell that?","Bạn đánh vần từ đó như thế nào?",["hoc-7ada02cfcb476.bin",121496,15559]],["Could you give me an example?","Bạn có thể cho tôi một ví dụ không?",["hoc-7ada02cfcb476.bin",137055,17918]],["I'm not sure I understand.","Tôi chưa chắc mình đã hiểu.",["hoc-7ada02cfcb476.bin",154973,17262]],["Hi, I'm new here. It's nice to meet you.","Chào bạn, tôi mới đến đây. Rất vui được gặp bạn.",["hoc-7ada02cfcb476.bin",172235,22292]],["I just moved to the area.","Tôi vừa chuyển đến khu vực này.",["hoc-7ada02cfcb476.bin",194527,18084]],["Excuse me, could I ask you something?","Xin lỗi, tôi có thể hỏi bạn một chút không?",["hoc-7ada02cfcb476.bin",212611,21475]],["Would you mind helping me for a minute?","Bạn có thể giúp tôi một chút được không?",["hoc-7ada02cfcb476.bin",234086,20158]],["Thanks, I really appreciate it.","Cảm ơn bạn, tôi thật sự rất cảm kích.",["hoc-7ada02cfcb476.bin",254244,19177]],["That works for me.","Như vậy phù hợp với tôi.",["hoc-7ada02cfcb476.bin",273421,14904]],["I'm sorry, I'm running a few minutes late.","Xin lỗi, tôi sẽ đến trễ vài phút.",["hoc-7ada02cfcb476.bin",288325,23028]],["Can we reschedule for next week?","Chúng ta có thể dời lịch sang tuần sau không?",["hoc-7ada02cfcb476.bin",311353,19219]],["Excuse me, how do I get to the train station?","Xin lỗi, tôi đi đến ga tàu bằng cách nào?",["hoc-7ada02cfcb476.bin",330572,24859]],["Is this the right bus for downtown?","Đây có phải xe buýt đi vào trung tâm không?",["hoc-7ada02cfcb476.bin",355431,20329]],["Where should I get off?","Tôi nên xuống ở đâu?",["hoc-7ada02cfcb476.bin",375760,15140]],["How long does it take to get there?","Đi đến đó mất bao lâu?",["hoc-7ada02cfcb476.bin",390900,18954]],["Could you show me on the map?","Bạn có thể chỉ cho tôi trên bản đồ không?",["hoc-6da10c0f251c7.bin",0,16243]],["I think I'm at the wrong stop.","Tôi nghĩ mình đang ở nhầm trạm.",["hoc-6da10c0f251c7.bin",16243,18079]],["Does this train stop at the airport?","Tàu này có dừng ở sân bay không?",["hoc-6da10c0f251c7.bin",34322,20182]],["Is there a restroom nearby?","Gần đây có nhà vệ sinh không?",["hoc-6da10c0f251c7.bin",54504,17726]],["I need to get to this address.","Tôi cần đến địa chỉ này.",["hoc-6da10c0f251c7.bin",72230,18315]],["Excuse me, where can I find the rice?","Xin lỗi, tôi có thể tìm gạo ở đâu?",["hoc-544fb62307b72.bin",1265891,21771]],["Do you have this in a different size?","Bạn có món này ở kích cỡ khác không?",["hoc-6da10c0f251c7.bin",90545,20109]],["How much is this after tax?","Món này sau thuế là bao nhiêu?",["hoc-6da10c0f251c7.bin",110654,19152]],["Can I pay by card?","Tôi có thể thanh toán bằng thẻ không?",["hoc-6da10c0f251c7.bin",129806,15871]],["Could I get a receipt, please?","Cho tôi xin biên nhận được không?",["hoc-6da10c0f251c7.bin",145677,17415]],["I'd like to return this item.","Tôi muốn trả lại món hàng này.",["hoc-629f4c1ca49a0.bin",2726318,18702]],["It doesn't fit, so I'd like to exchange it.","Món này không vừa nên tôi muốn đổi.",["hoc-6da10c0f251c7.bin",163092,22712]],["Could you help me find a cheaper option?","Bạn có thể giúp tôi tìm lựa chọn rẻ hơn không?",["hoc-6da10c0f251c7.bin",185804,20464]],["I'd like this to go, please.","Tôi muốn mang món này đi.",["hoc-6da10c0f251c7.bin",206268,18203]],["I have a peanut allergy. Does this contain peanuts?","Tôi bị dị ứng đậu phộng. Món này có đậu phộng không?",["hoc-6da10c0f251c7.bin",224471,27678]],["Could we have the check, please?","Cho chúng tôi xin hóa đơn được không?",["hoc-6da10c0f251c7.bin",252149,17730]],["I'd like to make an appointment.","Tôi muốn đặt lịch hẹn.",["hoc-6da10c0f251c7.bin",269879,18498]],["I've had this pain for three days.","Tôi bị đau như thế này đã ba ngày.",["hoc-6da10c0f251c7.bin",288377,19688]],["The pain gets worse when I walk.","Cơn đau nặng hơn khi tôi đi bộ.",["hoc-6da10c0f251c7.bin",308065,19283]],["Could you explain the results in plain language?","Bạn có thể giải thích kết quả bằng cách dễ hiểu không?",["hoc-6da10c0f251c7.bin",327348,23463]],["Are there any side effects I should watch for?","Tôi cần lưu ý tác dụng phụ nào không?",["hoc-6da10c0f251c7.bin",350811,22702]],["What should I do if I miss a dose?","Tôi nên làm gì nếu quên một liều?",["hoc-629f4c1ca49a0.bin",1576042,19132]],["I need to refill this prescription.","Tôi cần lấy thêm thuốc theo đơn này.",["hoc-544fb62307b72.bin",278501,19879]],["Is this covered by my insurance?","Bảo hiểm của tôi có chi trả cho việc này không?",["hoc-6da10c0f251c7.bin",373513,20260]],["Where's the nearest urgent care center?","Trung tâm chăm sóc khẩn cấp gần nhất ở đâu?",["hoc-6da10c0f251c7.bin",393773,21000]],["I need medical help right away.","Tôi cần được trợ giúp y tế ngay.",["hoc-7ff6e767d936e.bin",0,19400]],["Please call 911.","Vui lòng gọi 911.",["hoc-7ff6e767d936e.bin",19400,18814]],["I'm calling about the apartment for rent.","Tôi gọi để hỏi về căn hộ đang cho thuê.",["hoc-7ff6e767d936e.bin",38214,21770]],["Is the apartment still available?","Căn hộ đó vẫn còn cho thuê không?",["hoc-7ff6e767d936e.bin",59984,19493]],["What's included in the rent?","Tiền thuê đã bao gồm những khoản nào?",["hoc-7ff6e767d936e.bin",79477,17334]],["When can I see the apartment?","Khi nào tôi có thể xem căn hộ?",["hoc-7ff6e767d936e.bin",96811,18426]],["The heater isn't working.","Máy sưởi không hoạt động.",["hoc-7ff6e767d936e.bin",115237,17247]],["There's a leak under the sink.","Có nước rò rỉ dưới bồn rửa.",["hoc-7ff6e767d936e.bin",132484,17577]],["Could you send someone to take a look?","Bạn có thể cử người đến kiểm tra không?",["hoc-7ff6e767d936e.bin",150061,19159]],["When will the repair be completed?","Khi nào việc sửa chữa sẽ hoàn tất?",["hoc-7ff6e767d936e.bin",169220,19684]],["I'd like to set up electricity service.","Tôi muốn đăng ký dịch vụ điện.",["hoc-7ff6e767d936e.bin",188904,22143]],["I'd like to open a checking account.","Tôi muốn mở tài khoản thanh toán.",["hoc-629f4c1ca49a0.bin",106153,20151]],["What documents do I need to bring?","Tôi cần mang theo những giấy tờ nào?",["hoc-7ff6e767d936e.bin",211047,20518]],["Is there a monthly fee?","Có phí hằng tháng không?",["hoc-629f4c1ca49a0.bin",126304,17479]],["I don't recognize this charge.","Tôi không nhận ra giao dịch này.",["hoc-7ff6e767d936e.bin",231565,19065]],["My card was declined.","Thẻ của tôi bị từ chối thanh toán.",["hoc-7ff6e767d936e.bin",250630,17230]],["I think I lost my debit card.","Tôi nghĩ mình đã làm mất thẻ ghi nợ.",["hoc-7ff6e767d936e.bin",267860,19873]],["Could you help me reset my password?","Bạn có thể giúp tôi đặt lại mật khẩu không?",["hoc-7ff6e767d936e.bin",287733,19981]],["I'd like to set up automatic payments.","Tôi muốn thiết lập thanh toán tự động.",["hoc-7ff6e767d936e.bin",307714,21962]],["My phone isn't connecting to the internet.","Điện thoại của tôi không kết nối được Internet.",["hoc-7ff6e767d936e.bin",329676,22772]],["Could you help me transfer my phone number?","Bạn có thể giúp tôi chuyển số điện thoại sang dịch vụ này không?",["hoc-7ff6e767d936e.bin",352448,20503]],["Are you hiring right now?","Hiện tại bên bạn có tuyển người không?",["hoc-7ff6e767d936e.bin",372951,17108]],["I'd like to apply for this position.","Tôi muốn ứng tuyển vị trí này.",["hoc-7ff6e767d936e.bin",390059,20531]],["I have experience doing this kind of work.","Tôi có kinh nghiệm làm công việc này.",["hoc-8cc022cf56f2b.bin",0,21993]],["I'm available to start next Monday.","Tôi có thể bắt đầu làm từ thứ Hai tới.",["hoc-ea9c8343d7a2c.bin",2263185,21392]],["What are the work hours?","Giờ làm việc như thế nào?",["hoc-8cc022cf56f2b.bin",21993,15915]],["What's the pay range for this position?","Mức lương của vị trí này trong khoảng nào?",["hoc-8cc022cf56f2b.bin",37908,20375]],["Is overtime available?","Có cơ hội làm thêm giờ không?",["hoc-8cc022cf56f2b.bin",58283,18137]],["Could you show me how to do this safely?","Bạn có thể chỉ tôi cách làm việc này an toàn không?",["hoc-8cc022cf56f2b.bin",76420,20393]],["Let me repeat the steps to make sure I got them right.","Để tôi nhắc lại các bước xem mình đã hiểu đúng chưa.",["hoc-8cc022cf56f2b.bin",96813,24403]],["Which task should I do first?","Tôi nên làm công việc nào trước?",["hoc-8cc022cf56f2b.bin",121216,18304]],["I'm done with this task. What should I do next?","Tôi đã xong việc này. Tiếp theo tôi nên làm gì?",["hoc-8cc022cf56f2b.bin",139520,24909]],["What safety equipment do I need for this task?","Tôi cần thiết bị bảo hộ nào cho công việc này?",["hoc-8cc022cf56f2b.bin",164429,24346]],["I'd like to apply for a state ID.","Tôi muốn đăng ký làm thẻ nhận dạng của tiểu bang.",["hoc-8cc022cf56f2b.bin",188775,20721]],["What proof of address do you accept?","Bạn chấp nhận những giấy tờ nào để chứng minh địa chỉ?",["hoc-8cc022cf56f2b.bin",209496,19592]],["Where can I take the written test for a driver's license?","Tôi có thể thi lý thuyết bằng lái ở đâu?",["hoc-8cc022cf56f2b.bin",229088,26398]],["Do I need an appointment?","Tôi có cần đặt lịch hẹn không?",["hoc-8cc022cf56f2b.bin",255486,17021]],["Could you explain this road sign?","Bạn có thể giải thích biển báo này không?",["hoc-8cc022cf56f2b.bin",272507,18804]],["I need to update my mailing address.","Tôi cần cập nhật địa chỉ nhận thư.",["hoc-8cc022cf56f2b.bin",291311,21021]],["I'd like to enroll my child in school.","Tôi muốn đăng ký cho con tôi nhập học.",["hoc-8cc022cf56f2b.bin",312332,21434]],["What records does the school need?","Nhà trường cần những hồ sơ nào?",["hoc-8cc022cf56f2b.bin",333766,19152]],["Is an interpreter available?","Ở đây có thông dịch viên không?",["hoc-8cc022cf56f2b.bin",352918,19237]],["Who should I speak with about this?","Tôi nên trao đổi việc này với ai?",["hoc-8cc022cf56f2b.bin",372155,18511]]];
 let preview;
 function updatePreview(){
@@ -643,6 +662,7 @@ window.addEventListener('popstate',route);route();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/hoc-sw.js',{scope:'/',updateViaCache:'none'}).catch(()=>{});;
 (()=>{
  const wheel=document.querySelector('.wheel'),toggle=document.querySelector('#motion');
+ if(typeof window.CSS?.registerProperty!=='function')wheel.classList.add('legacy-turn');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let choice;
  try{choice=localStorage.getItem('te-orbit')}catch{}
