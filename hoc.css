@@ -496,6 +496,16 @@ button.newLesson-link{background:#233555;color:#ffda95;border-color:transparent}
  background-position:right 1.18em center,right .75em center;background-size:.45em .45em;background-repeat:no-repeat;
 }
 @media (forced-colors:active){.ielts-study select,.ielts-study .read-question select{appearance:auto;background-image:none}}
+
+.ielts-study .ear-extend{display:block;min-height:44px;scroll-margin-top:5rem;padding:.65rem 0}
+.ielts-study .ear-transfer{max-width:42rem;margin:.25rem 0 .85rem}
+.ear-panel .ear-tools[hidden],.ear-panel .ear-transfer[hidden]{display:none}
+.ear-panel .ear-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .65rem}
+.ear-panel .ear-tools .quiet{padding:.4rem .1rem}
+.ielts-study .ear-transfer .speech-row{font-weight:450;padding:.65rem .12rem}
+.ielts-study .ear-transfer .speech-row[aria-pressed=true]{color:var(--blue);font-weight:650}
+.ear-transfer .ear-explain{scroll-margin-block:5rem 1.5rem}
+.ear-transfer .ear-explain blockquote{margin:.45rem 0;padding-inline-start:.85rem;border-inline-start:2px solid var(--line)}
 /* Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name 'Dancing Script'.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

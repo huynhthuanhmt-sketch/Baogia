@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'sha256-8w0G5Fn9N6b0FJVHpTlArHVT88HfogqGeKSqMsfu2MA=';style-src 'unsafe-inline';font-src 'self' data:;media-src 'self' data: blob:;worker-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'sha256-uep6r8paVn1iyrW+1/+wDFS3oEjhSmMe+D7A+48h7WE=';style-src 'unsafe-inline';font-src 'self' data:;media-src 'self' data: blob:;worker-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
 <title>Thuận English</title>
 <meta name="description" content="Học tiếng Anh mỗi ngày qua hội thoại, bài nghe, phát âm và từ vựng.">
 <link rel="icon" href="/english/icon.png"><link rel="apple-touch-icon" href="/english/icon.png"><link rel="license" href="/te-notices.txt">
@@ -123,7 +123,12 @@ const studyVoice=(()=>{
    p.onended=p.onerror=p.onplaying=null;
    p.pause();p.removeAttribute('src');p.load();
   }
-  if(c.url){URL.revokeObjectURL(c.url);c.url=null}
+  if(c.url){
+   // WebKit can still be opening the blob when replay is cancelled on the first tap.
+   // Detach immediately, then retire only this URL after the media queue drains.
+   const url=c.url;c.url=null;
+   setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
   if(c.u){c.u.onend=c.u.onerror=c.u.onstart=null;c.u=null;try{getSynth().cancel()}catch{}}
  }
  function stop(){const old=current;current=null;if(old)clean(old)}
