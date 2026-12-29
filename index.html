@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'sha256-Jd+c5TiCwlqcbn3Hzk4D7FgTCuxis6dZfPG+xV+n6Z0=';style-src 'unsafe-inline';font-src 'self' data:;media-src 'self' data: blob:;worker-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'sha256-6W6fhEGJOIQOqkhb2UkJ2N/CatmomL7pEgsbyI9yVd8=';style-src 'unsafe-inline';font-src 'self' data:;media-src 'self' data: blob:;worker-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
 <title>Thuận English</title>
 <meta name="description" content="Học tiếng Anh mỗi ngày qua hội thoại, bài nghe, phát âm và từ vựng.">
 <link rel="icon" href="/english/icon.png"><link rel="apple-touch-icon" href="/english/icon.png"><link rel="license" href="/te-notices.txt">
@@ -299,154 +299,6 @@ body:not(.study) main{
  #home #tracks .satellite svg{width:round(nearest,calc(var(--size)*.58),2px);height:round(nearest,calc(var(--size)*.58),2px)}
 }
 
-
-.fg-host{--fg-ink:#192d44;--fg-note:#506077;--fg-seam:#d8e1eb;--fg-tint:#0b60be;--fg-wash:#e7f1fd;--fg-solid:#115cb3;--fg-white:#fff;color:var(--fg-ink);width:100%;max-width:none;box-sizing:border-box;text-align:left;position:relative;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-.fg-host *{box-sizing:border-box;letter-spacing:normal;overflow-wrap:anywhere}
-.fg-host button{appearance:none;border:none;height:auto;margin:0;box-shadow:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;font:inherit;line-height:1.4;min-height:48px;text-align:left;text-transform:none;text-decoration:none;padding:0;color:inherit;background:none;cursor:pointer;transition:color .14s,background-color .14s;touch-action:manipulation;transform:none;border-radius:0;white-space:normal}
-.fg-host button:focus-visible{outline:3px solid var(--fg-tint);outline-offset:3px}
-.fg-host svg{width:23px;height:23px;flex:none;pointer-events:none}
-.fg-host .fg-lesson{max-width:620px;width:100%;padding:12px 0 28px;margin:0 auto;background:none;box-shadow:none;border:none;display:flex;flex-direction:column;gap:0;line-height:1.5}
-.fg-host p,.fg-host h1{margin:0;text-align:left;line-height:1.45;color:inherit;font-size:1em;font-weight:400}
-.fg-host .fg-top,.fg-host .fg-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.fg-host .fg-title,.fg-host .fg-role{font-size:1em;font-weight:650;outline:none}
-.fg-host .fg-role,.fg-host .fg-choice svg{color:var(--fg-tint)}
-.fg-host .fg-count{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--fg-note);font-size:.9em}
-.fg-host .fg-track{display:flex;gap:6px;margin-top:13px}
-.fg-host .fg-track>span{border-radius:2px;height:4px;background:var(--fg-seam);flex:1}
-.fg-host .fg-track .fg-current{background:var(--fg-tint)}.fg-host .fg-track .fg-complete{background:#24967b}
-.fg-host .fg-line{padding:14px 0 22px}
-.fg-host .fg-line+.fg-line,.fg-host .fg-goal{border-top:1px solid var(--fg-seam)}
-.fg-host .fg-speaker{color:var(--fg-tint);width:48px;border-radius:50%;justify-content:center}
-.fg-host .fg-en{font-size:clamp(1.32em,4.6vw,1.85em);font-weight:650;line-height:1.24;letter-spacing:-.022em;text-wrap:balance}
-.fg-host .fg-vi{margin-top:8px;color:var(--fg-note);font-size:1.06em}
-.fg-host .fg-primary{font-weight:650;color:var(--fg-white);background:var(--fg-solid);min-height:54px;border-radius:13px;justify-content:center;padding:12px 20px;text-align:center;width:100%;font-size:1.09em}
-.fg-host .fg-browse{margin:8px auto 0;justify-content:center;padding:4px 8px;color:var(--fg-tint);font-size:.94em;font-weight:550}
-.fg-host .fg-goal{padding-top:6px}.fg-host .fg-instruction{margin-top:0;color:var(--fg-note);font-size:.95em}
-.fg-host .fg-target{font-weight:600;font-size:1.13em;padding:4px 0 14px}
-.fg-host .fg-choice{width:100%;font-size:1.07em;padding:14px 5px;border-top:1px solid var(--fg-seam);min-height:60px}
-.fg-host .fg-choice+.fg-choice{border-bottom:1px solid var(--fg-seam)}
-.fg-host .fg-hint:not(:empty),.fg-host .fg-warn:not(:empty){color:var(--fg-note);margin-top:15px;font-size:.98em}
-@media(hover:hover){.fg-host .fg-choice:hover,.fg-host .fg-speaker:hover{background:var(--fg-wash);color:var(--fg-tint)}.fg-host .fg-browse:hover{text-decoration:underline}.fg-host .fg-primary:hover{background:#0d4d98}}
-.fg-host button:active{opacity:.8}
-@media(prefers-reduced-motion:reduce){.fg-host button{transition:none}}
-.fg-host .fg-speaker[aria-label="Dừng"] svg{fill:currentColor}
-.fg-host .fg-goal,.fg-host .fg-primary,.fg-host .fg-choice,.fg-host .fg-hint{scroll-margin-block:64px 88px}
-.fg-host .fg-choice{scroll-margin-top:64px;scroll-margin-bottom:94px}
-@media(max-width:390px),(max-height:650px){
- .fg-host .fg-lesson{padding-top:0}
- .fg-host .fg-top .fg-title{font-size:1em;line-height:1.25;letter-spacing:0}
- .fg-host .fg-line{padding:3px 0 10px}
- .fg-host .fg-en{font-size:1.25em}
- .fg-host .fg-vi{margin-top:4px;font-size:1em}
- .fg-host .fg-goal{padding-top:0}
- .fg-host .fg-target{padding:0 0 8px;font-size:1.06em}
- .fg-host .fg-choice{font-size:1em;padding:9px 3px;min-height:51px;gap:10px}
- .fg-host .fg-track{margin-top:7px}
-}
-/* A short phone already has a fixed app bar. Preserve the topic for screen
-   readers without leaving part of it underneath the bar during a reply. */
-@media(max-height:620px){
- .fg-host:not(.fg-home) .fg-lesson:has(.fg-goal) .fg-top{
-   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
- }
- .fg-host:not(.fg-home) .fg-lesson:has(.fg-goal) .fg-track{margin-top:0}
-}
-
-#home.fg-open{display:block!important;box-sizing:border-box;height:auto!important;min-height:100svh;max-height:none;max-width:none;margin:0 auto;overflow:visible;padding:0 22px}
-#home.fg-open>*:not(.fg-host),#home.fg-open::before,#home.fg-open::after,#home .fg-host[hidden]{display:none!important}
-html:has(#home.fg-open),body:has(#home.fg-open),body:has(#home.fg-open) main{overflow:auto;height:auto;max-height:none}
-.fg-home{color-scheme:dark;font-size:clamp(18px,1.55vw,21px);padding-top:max(16px,env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}
-.fg-host.fg-home,.fg-host.fg-web{--fg-ink:#f6f8ff;--fg-note:#becce0;--fg-tint:#95caff;--fg-solid:#2366cb;--fg-seam:#344862;--fg-wash:#192c46;--fg-white:#fff}
-.fg-host.fg-home .fg-brand{width:100%;max-width:920px;margin:0 auto clamp(20px,7vh,88px);display:flex;align-items:center;gap:10px;color:var(--fg-ink);font-weight:650;font-size:18px}
-.fg-host .fg-brand img{display:block;border-radius:9px}
-#home.fg-open .fg-lesson{position:static;min-height:0;height:auto;max-width:620px;display:flex;text-align:left;padding:0 0 30px}
-html.large .fg-home{font-size:23px}
-@media(max-width:600px){.fg-host.fg-home .fg-brand{margin-bottom:20px}#home.fg-open{padding:0 18px}}
-@media(max-height:470px){.fg-host.fg-home .fg-brand{margin-bottom:8px}.fg-home .fg-line{padding:4px 0 12px}}
-
-.fg-host .fg-coach{min-height:48px;justify-content:center;text-align:center;color:var(--fg-tint);background:none;font-weight:600;padding:8px 16px;margin:0 auto}
-.fg-host .fg-anchor{color:var(--fg-tint);font-size:1.06em;font-weight:600;line-height:1.5;margin:6px 0}
-.fg-host .fg-lead{font-size:1.06em;color:var(--fg-note);margin:0 0 10px;line-height:1.5}
-.fg-host button{touch-action:manipulation}
-@media (prefers-reduced-motion:no-preference){
-.fg-host .fg-goal,.fg-host .fg-line+.fg-line,.talk-studio>.english{animation:te-reveal .14s ease-out}
-.fg-host .fg-track span,.fg-host button{transition:background-color .13s ease-out,color .13s ease-out}
-@keyframes te-reveal{from{opacity:.62}to{opacity:1}}
-}
-@media (prefers-reduced-motion:reduce){.fg-host *,.talk-studio *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-
-.fg-host .fg-en,.fg-host .fg-anchor,.english,.ielts-en,[data-read-en]{cursor:pointer;touch-action:manipulation}
-@media (hover:hover){.fg-host .fg-en:hover,.english:hover,.ielts-en:hover,[data-read-en]:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}}
-
-/* Separate titles, bilingual text and controls. */
-.fg-host .fg-lesson .fg-line{display:flex;align-items:flex-start;gap:12px;padding:24px 0}
-.fg-host .fg-line .fg-copy{min-width:0;flex:1}
-.fg-host .fg-line .fg-head{min-height:0;margin:0 0 6px}
-.fg-host .fg-line .fg-role,.fg-host .fg-top .fg-title{color:var(--fg-note);font-weight:600}
-.fg-host .fg-line .fg-en{margin:0;line-height:1.25;cursor:pointer;overflow-wrap:anywhere}
-.fg-host .fg-line .fg-vi{font-size:1.02em;line-height:1.45;margin:8px 0 0}
-.fg-host button.fg-speaker{flex:0 0 48px;height:48px;background:var(--fg-wash);border-radius:50%;padding:0}
-.fg-host .fg-lesson button.fg-coach{display:flex;width:100%;gap:10px;align-items:center;justify-content:center;padding:11px 12px;min-height:50px;border-radius:12px;margin:12px 0;background:var(--fg-wash);color:var(--fg-tint);font-size:.98em;line-height:1.4}
-.fg-host .fg-lesson button.fg-coach svg{flex:none;width:21px}
-.fg-host .fg-lesson button.fg-browse{display:flex;min-height:46px;align-items:center;justify-content:center;text-decoration:underline;text-underline-offset:4px}
-.fg-host .fg-lesson button.fg-primary{width:100%;min-height:52px}
-.fg-host button:focus-visible,.shelf button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-/* Inline lesson controls. Keep the target stable even when the text wraps. */
-.fg-host .fg-lesson .fg-line{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;column-gap:0;row-gap:0;align-items:start;padding:18px 0}
-.fg-host .fg-line .fg-copy{padding:8px 5px 2px 0}
-.fg-host .fg-lesson .fg-line .fg-en{font-size:clamp(1.12em,3.5vw,1.34em);line-height:1.36;letter-spacing:-.012em;text-wrap:pretty}
-.fg-host .fg-lesson .fg-top .fg-title{font-size:.93em;font-weight:570;letter-spacing:0;line-height:1.45}
-.fg-host .fg-line .fg-vi{grid-column:1/-1;margin:4px 0 0;font-size:.99em}
-.fg-host [hidden],#screen .inline-pair>[hidden]{display:none!important}
-.fg-host .fg-lesson button.fg-speaker,.fg-host .fg-lesson button.fg-translate,.fg-host .fg-lesson button.fg-mic{
- display:inline-flex;justify-content:center;align-items:center;background:transparent;box-shadow:none;color:var(--fg-tint);border:none;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;cursor:pointer}
-.fg-host .fg-lesson button.fg-translate[aria-expanded=true]{background:var(--fg-wash);border-radius:10px}
-.fg-host .fg-lesson button svg{display:block;flex:none;width:18px;height:18px}
-.fg-host .fg-lesson .fg-head .fg-instruction{flex:1;min-width:0}
-.fg-host .fg-lesson .fg-goal .fg-head{display:flex;flex-wrap:nowrap;gap:0;align-items:center}
-.fg-host .fg-lesson button.fg-primary,.fg-host .fg-lesson button.fg-coach:not(.fg-mic),.fg-host .fg-lesson button.fg-browse{
- display:flex;width:fit-content;max-width:100%;min-height:44px;height:auto;gap:10px;text-align:left;justify-content:flex-start;align-items:center;background:transparent;color:var(--fg-tint);font-size:.96em;font-weight:570;padding:7px 0;border:0;box-shadow:none;margin:4px 0;border-radius:0;text-decoration:none;cursor:pointer;line-height:1.36}
-.fg-host .fg-lesson button.fg-primary{font-weight:670}
-.fg-host .fg-lesson button.fg-browse{color:var(--fg-note);font-size:.9em}
-.fg-host .fg-lesson .fg-translate svg,.fg-host .fg-lesson .fg-speaker svg{width:18px;height:18px}
-.fg-host .fg-lesson button.fg-primary + button.fg-coach:not(.fg-mic){margin-top:10px;border-top:1px solid var(--fg-seam);padding-top:12px;width:100%}
-#screen{--line-tap:#1058b4;--line-rule:rgba(117,142,170,.24)}
-#screen .shelf{--tap:var(--line-tap)}
-#screen .inline-pair{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0;width:100%;margin:0;padding:0;text-align:left}
-#screen .inline-en{min-width:0;display:flex;align-items:center;min-height:44px;padding:0 4px 0 0;overflow-wrap:anywhere}
-#screen .inline-en>:is(.english,.word-headword,.word-audio,p){margin:0;padding:5px 0;text-align:left;line-height:1.4;overflow-wrap:anywhere;min-width:0;background:transparent;border:0;box-shadow:none}
-#screen .inline-tools,#screen .clip-label{display:flex;gap:0;align-items:center;flex-wrap:nowrap;justify-content:flex-end}
-#screen .inline-tools{min-width:44px}
-#screen .inline-pair>:is(.translation,.meaning,.meaning-help){grid-column:1/-1;border:0;margin:1px 0 8px;padding:0;background:none;text-align:left;font-weight:400}
-#screen .inline-pair .meaning-help summary{display:none}
-#screen button.symbol:not(.header-icon),#screen .item button.symbol.primary,#screen .card button.symbol.primary{
- box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;padding:0;gap:0;margin:0;vertical-align:middle;color:var(--line-tap);background:none;border:none;box-shadow:none;cursor:pointer}
-#screen button.symbol svg{width:18px;height:18px;flex:none}
-#screen button.symbol[aria-expanded=true]{background:rgba(86,143,214,.13);border-radius:10px}
-#screen :is(.item,.clip-lesson,.career-entry,.prep-row){border:0;border-bottom:1px solid var(--line-rule);background:none;border-radius:0;padding:12px 0;box-shadow:none;margin:0}
-#screen .clip-label{justify-content:space-between}
-#screen .clip-label h2{font-size:.92em;font-weight:550;margin:0;color:inherit;opacity:.76}
-#screen .clip-lesson .speech-lines{margin:0;padding:0;display:block}
-#screen .clip-lesson .speech-lines .english{font-size:1.07em;font-weight:610;line-height:1.42}
-#screen .career-entry,#screen .clip-label,.driver-steps .prep-row summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#screen .career-entry h2{margin:0;font-size:1em}
-#screen .item:has(>button.symbol[data-hint="Luyện hội thoại"]),#screen .item:has(>button.symbol[data-hint="Luyện cả hai vai"]),#screen .item:has(>button.symbol[data-hint="Nghe & luyện"]){position:relative;padding-right:46px}
-#screen .item>button.symbol:is([data-hint="Luyện hội thoại"],[data-hint="Luyện cả hai vai"],[data-hint="Nghe & luyện"]){position:absolute;top:12px;right:0}
-#screen .item:has(>.inline-pair)>button.symbol:is([data-hint="Luyện cả hai vai"],[data-hint="Nghe & luyện"]){top:calc(12px + 1.48em)}
-#screen .driver-steps{display:block;max-width:660px}
-#screen .driver-steps>.check-row{display:flex;align-items:center;min-height:50px;gap:12px;cursor:pointer;font-size:.96em;margin:0;padding:6px 0}
-#screen .driver-steps input[type="checkbox"]{flex:none;width:20px;height:20px;accent-color:var(--line-tap)}
-#screen .driver-steps .prep-row{padding:0}
-#screen .driver-steps .prep-row summary{min-height:48px;cursor:pointer;list-style:none;color:var(--line-tap);font-weight:540;font-size:1em}
-#screen .prep-row summary::-webkit-details-marker{display:none}
-#screen .driver-steps .prep-row summary:after{content:'+';font-size:1.12em}
-#screen .driver-steps .prep-row[open] summary:after{content:'−'}
-#screen .driver-steps>button{color:var(--line-tap);display:inline-flex;min-height:44px;background:transparent;box-shadow:none;border:0;padding:8px 16px 8px 0;justify-content:flex-start;width:auto}
-#screen button.primary:not(.symbol):not(.fg-primary),#screen .card button:not(.symbol):not(.link-button):not(.task):not(.choice):not(.word-audio):not([role=tab]){width:auto;max-width:100%;height:auto;min-height:44px;line-height:1.35;padding:7px 10px;font-size:.95em;white-space:normal;box-shadow:none}
-#screen .card button:not(.symbol):not(.link-button):not(.task):not(.choice):not(.word-audio):not([role=tab]):not(.primary){background:none;color:var(--line-tap);border:none;border-radius:0}
-@media(hover:hover){#screen button.symbol:hover,.fg-host .fg-lesson button:hover{background:rgba(97,155,220,.13);border-radius:9px}}
-
-#screen{--line-tap:#87c6ff} #screen .shelf{--tap:#87c6ff}
 </style><style>.resume-turn h3{color:var(--accent,#01a6bb)}.resume-turn button{outline:2px solid currentColor;outline-offset:3px}</style><link rel="manifest" href="/hoc.webmanifest"></head><body>
 <main><section id="home">
    <div class="signature"><img class="mark" width="72" height="72" src="/english/icon.png" alt=""><h1>Thuận <span>English</span></h1></div>
@@ -544,25 +396,9 @@ const studyVoice=(()=>{
   }
   return output
  }
- let rendered=false;
- // One scheduled output for short natural-speed model recordings. Only this
- // gain node is affected. Preserve speech speed, pitch and system volume.
- function releaseNode(c){
-   const s=c.source,g=c.gain;if(!s)return;
-   c.source=null;c.gain=null;s.onended=null;
-   try{
-     const t=ctx.currentTime;
-     if(g&&t>c.start&&t<c.start+c.remaining){
-       const amp=g.gain.value;
-       g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(amp,t);
-       g.gain.linearRampToValueAtTime(0,t+.012);s.stop(t+.014);
-       setTimeout(()=>{s.disconnect();g.disconnect()},80)
-     }else{s.stop();s.disconnect();g?.disconnect()}
-   }catch{try{s.disconnect();g?.disconnect()}catch{}}
- }
  function clean(c){
   clearTimeout(c.timer);
-  releaseNode(c);
+  if(c.source){c.source.onended=null;try{c.source.stop();c.source.disconnect()}catch{}c.source=null}
   if(c.player){
    const p=c.player;c.player=null;
    p.onended=p.onerror=p.onplaying=p.ontimeupdate=null;
@@ -582,7 +418,7 @@ const studyVoice=(()=>{
   if(!c||!c.file)return false;
   c.paused=true;clearTimeout(c.timer);
   if(c.player)c.player.pause();
-  if(c.source){c.offset+=Math.max(0,ctx.currentTime-c.start);releaseNode(c)}
+  if(c.source){c.offset+=Math.max(0,ctx.currentTime-c.start);c.source.onended=null;try{c.source.stop();c.source.disconnect()}catch{}c.source=null}
   return true
  }
  function resume(){
@@ -673,17 +509,8 @@ const studyVoice=(()=>{
    if(c.offset>=c.buffer.duration)return finish(true);
    try{
     const s=c.source=ctx.createBufferSource();s.buffer=c.buffer;
-    const g=c.gain=ctx.createGain();s.connect(g);g.connect(ctx.destination);
-    s.onended=()=>{if(c.source===s)finish(true)};
-    c.start=ctx.currentTime+(rendered ? .024 : .075);
-    c.remaining=c.buffer.duration-c.offset;
-    const end=c.start+c.remaining,edge=Math.min(.014,c.remaining/3);
-    g.gain.setValueAtTime(0,ctx.currentTime);
-    g.gain.setValueAtTime(0,c.start);
-    g.gain.linearRampToValueAtTime(.94,c.start+edge);
-    g.gain.setValueAtTime(.94,end-edge);
-    g.gain.linearRampToValueAtTime(0,end);
-    s.start(c.start,c.offset);rendered=true;clearTimeout(c.timer);
+    s.connect(ctx.destination);s.onended=()=>{if(c.source===s)finish(true)};
+    c.start=ctx.currentTime;s.start(0,c.offset);clearTimeout(c.timer);
     c.timer=setTimeout(()=>{if(c.source===s&&live())finish(false)},Math.ceil((c.buffer.duration-c.offset)*1000)+2500)
    }catch{speak()}
   };
@@ -714,20 +541,10 @@ const studyVoice=(()=>{
    }catch{fallback()}
   };
   c.guard();
-  Promise.resolve().then(load).then(async bytes=>{
+  Promise.resolve().then(load).then(bytes=>{
    if(!live()||c.tts)return;
    c.bytes=bytes;
    if(!bytes?.byteLength)throw Error();
-   if(rate===1&&ctx&&ctx.state==='running'&&bytes.byteLength<=512000){
-     try{
-       const decoded=await ctx.decodeAudioData(bytes.slice(0));
-       if(!live()||c.tts)return;
-       if(ctx.state==='running'&&decoded.duration>0){
-         c.buffer=decoded;clearTimeout(c.timer);c.startSource();return
-       }
-     }catch{}
-   }
-   if(!live()||c.tts)return;
    const p=c.player=element??=new Audio();
    c.url=URL.createObjectURL(new Blob([bytes],{type:'audio/mp4'}));
    p.defaultPlaybackRate=rate;p.preservesPitch=true;p.webkitPreservesPitch=true;
@@ -954,240 +771,6 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('/hoc-sw.js',{sc
  const phrase=document.querySelector('#sample [lang]');
  const fit=()=>phrase.dataset.length=phrase.textContent.length>44?'long':phrase.textContent.length>29?'medium':'short';
  new MutationObserver(fit).observe(phrase,{childList:true,characterData:true,subtree:true});fit();
-})();
-
-;// The first five conversations use the same reviewed patterns and speech routes as the library.
-let sessionOffer;
-function dailyTitle(id,topic){
-  return ({'pattern-281':'Nhờ đồng nghiệp hướng dẫn','pattern-191':'Hỏi bàn ở nhà hàng'})[id]||topic
-}
-function todayOffer(){
- if(sessionOffer)return sessionOffer;
- const pool=[["pattern-201","Gọi đồ uống"],["pattern-281","Xin làm mẫu"],["pattern-071","Tìm một địa điểm"],["pattern-271","Tìm người hướng dẫn"],["pattern-191","Xin bàn"],["pattern-251","Hỏi còn tuyển không"],["pattern-181","Tìm một mặt hàng"],["pattern-301","Kiểm tra lịch làm"],["pattern-051","Đặt lịch"],["pattern-291","Xin phát biểu"],["pattern-481","Mời đi ăn"],["pattern-261","Giới thiệu kinh nghiệm"],["pattern-091","Tìm đúng tài xế"],["pattern-311","Hỏi kỳ trả lương"],["pattern-001","Bạn không nghe rõ"],["pattern-021","Nói tên"],["pattern-031","Nói về thời tiết"],["pattern-041","Gọi về một hồ sơ"],["pattern-061","Đọc ngày sinh"],["pattern-081","Kiểm tra hướng tàu"],["pattern-101","Tìm quầy làm thủ tục"],["pattern-111","Nói mục đích nhập cảnh"],["pattern-121","Hỏi căn hộ còn trống"],["pattern-131","Đọc kỹ hợp đồng"],["pattern-141","Báo vòi nước rò"],["pattern-151","Mở tài khoản điện"],["pattern-161","Tự giới thiệu"],["pattern-171","Hỏi nhiệt độ cảm nhận"],["pattern-211","Tìm kích cỡ"],["pattern-221","Trả hàng"],["pattern-231","Mở tài khoản"],["pattern-241","Hỏi một khoản phí"],["pattern-321","Tìm bác sĩ mới"],["pattern-331","Nói vị trí đau"],["pattern-341","Lấy thuốc kê đơn"],["pattern-351","Kiểm tra nơi chấp nhận bảo hiểm"],["pattern-361","Gọi cấp cứu"],["pattern-371","Báo đồ bị mất"],["pattern-381","Hỏi thủ tục bằng lái"],["pattern-391","Hỏi được đỗ không"],["pattern-401","Mô tả tiếng động"],["pattern-411","Tìm trường theo địa chỉ"],["pattern-421","Hỏi tình hình học"],["pattern-431","Tìm nơi giữ trẻ"],["pattern-441","Làm thẻ thư viện"],["pattern-451","Hỏi đúng mẫu"],["pattern-461","Gửi gói hàng"],["pattern-471","Không vào được tài khoản"],["pattern-491","Yêu cầu tôn trọng"],["pattern-011","Chào buổi sáng"],["pattern-203","Chọn loại sữa"],["pattern-283","Xác nhận thứ tự"],["pattern-073","Hỏi khoảng cách"],["pattern-273","Hỏi giờ đến"],["pattern-193","Hỏi món"],["pattern-253","Hỏi cách nộp đơn"],["pattern-183","Hỏi giá theo cân"],["pattern-303","Đổi ca"],["pattern-053","Tìm giờ trống"],["pattern-293","Xin làm rõ"],["pattern-483","Nhận lời có điều kiện"],["pattern-263","Nói điểm mạnh"],["pattern-093","Nói điểm xuống"],["pattern-313","Báo thiếu giờ"],["pattern-003","Người đối diện nói quá nhanh"],["pattern-023","Nói mình mới đến"],["pattern-033","Nói về đi lại"],["pattern-043","Xin gặp một người"],["pattern-063","Đọc số điện thoại"],["pattern-083","Nạp tiền thẻ"],["pattern-103","Ký gửi hành lý"],["pattern-113","Nói địa chỉ sẽ ở"],["pattern-123","Hỏi giá thuê"],["pattern-133","Hỏi tiền đặt cọc"],["pattern-143","Báo mất sưởi"],["pattern-153","Chuyển dịch vụ"],["pattern-163","Hỏi ngày đổ rác"],["pattern-173","Hỏi dự báo tuyết"],["pattern-213","Thử quần áo"],["pattern-223","Nói lý do trả"],["pattern-233","Hỏi giấy tờ"],["pattern-243","Xin trả góp"],["pattern-323","Nói lý do khám"],["pattern-333","Nói thời gian bắt đầu"],["pattern-343","Hỏi cách dùng"],["pattern-353","Hỏi khoản đồng trả"],["pattern-363","Mô tả người bệnh"],["pattern-373","Mô tả sự việc"],["pattern-383","Đặt lịch thi"],["pattern-393","Dùng đồng hồ đỗ xe"],["pattern-403","Đèn cảnh báo"],["pattern-413","Hỏi giấy tờ ghi danh"],["pattern-423","Hỏi bài tập"],["pattern-433","Hỏi giờ giữ trẻ"],["pattern-443","Tìm lớp tiếng Anh"],["pattern-453","Không hiểu một câu hỏi"],["pattern-463","Hỏi lựa chọn giao"],["pattern-473","Không nhận mã"],["pattern-493","Không ký khi chưa hiểu"],["pattern-013","Bắt chuyện ở nơi công cộng"],["pattern-205","Đặt đồ mang đi"],["pattern-285","Hỏi tiêu chuẩn hoàn thành"],["pattern-075","Chọn hướng"],["pattern-275","Hỏi trang phục"],["pattern-195","Nói dị ứng"],["pattern-255","Nói quyền làm việc"],["pattern-185","Hỏi sản phẩm thay thế"],["pattern-305","Báo đi trễ"],["pattern-055","Đổi lịch"],["pattern-295","Nói chưa đồng ý"],["pattern-485","Từ chối lịch sự"],["pattern-265","Hỏi trách nhiệm"],["pattern-095","Yêu cầu tuyến đường"],["pattern-315","Hỏi quyền lợi"],["pattern-005","Gặp một từ lạ"],["pattern-025","Nói quê quán"],["pattern-035","Hỏi kế hoạch cuối tuần"],["pattern-045","Để lại lời nhắn"],["pattern-065","Đánh vần tên"],["pattern-085","Chọn đúng xe buýt"],["pattern-105","Tìm cổng ra máy bay"],["pattern-115","Trả lời về hành lý"],["pattern-125","Hẹn xem nhà"],["pattern-135","Hỏi ngày đóng tiền"],["pattern-145","Hỏi thời gian sửa"],["pattern-155","Báo mất điện"],["pattern-165","Nhờ nhận gói hàng"],["pattern-175","Kiểm tra đường trơn"],["pattern-215","Hỏi khuyến mãi"],["pattern-225","Hỏi cách hoàn tiền"],["pattern-235","Báo giao dịch lạ"],["pattern-245","Thanh toán bị ghi thiếu"],["pattern-325","Làm thủ tục đến khám"],["pattern-335","Đánh giá mức đau"],["pattern-345","Hỏi tác dụng phụ"],["pattern-355","Hỏi mức khấu trừ"],["pattern-365","Báo vị trí trong tòa nhà"],["pattern-375","Xin số báo cáo"],["pattern-385","Hỏi bài thi viết"],["pattern-395","Gặp biển dọn tuyết"],["pattern-405","Xin báo giá"],["pattern-415","Nói nhu cầu tiếng Anh"],["pattern-425","Nói về khó khăn"],["pattern-435","Nói dị ứng của trẻ"],["pattern-445","Dùng máy tính"],["pattern-455","Hỏi tài liệu chấp nhận"],["pattern-465","Xin theo dõi"],["pattern-475","Ứng dụng bị đứng"],["pattern-495","Yêu cầu quyết định bằng văn bản"],["pattern-015","Gặp đồng nghiệp mới"],["pattern-207","Kiểm tra tên đơn"],["pattern-287","Báo chưa hiểu"],["pattern-077","Bị đi quá"],["pattern-277","Xin thẻ nhân viên"],["pattern-197","Điều chỉnh món"],["pattern-257","Hỏi ca làm"],["pattern-187","Dùng phiếu giảm giá"],["pattern-307","Xin nghỉ"],["pattern-057","Hỏi giấy tờ cần mang"],["pattern-297","Nhận một nhiệm vụ"],["pattern-487","Hỏi nên mang gì"],["pattern-267","Nói khả năng học"],["pattern-097","Phát hiện sai đường"],["pattern-317","Cập nhật thông tin"],["pattern-007","Cần thông tin bằng chữ"],["pattern-027","Nói về khả năng tiếng Anh"],["pattern-037","Hỏi cảm nhận về thành phố"],["pattern-047","Gọi lại cuộc gọi nhỡ"],["pattern-067","Phân biệt số dễ nhầm"],["pattern-087","Biết điểm xuống"],["pattern-107","Chuyến bay nối chuyến"],["pattern-117","Khai thực phẩm"],["pattern-127","Hỏi giao thông"],["pattern-137","Hỏi quy định tòa nhà"],["pattern-147","Cho phép vào nhà"],["pattern-157","Lắp Internet"],["pattern-167","Góp ý về tiếng ồn"],["pattern-177","Hỏi trường có đóng cửa"],["pattern-217","So sánh sản phẩm"],["pattern-227","Hỏi đổi hàng"],["pattern-237","Đặt lại mã PIN"],["pattern-247","Đổi ngày đến hạn"],["pattern-327","Xin thông dịch"],["pattern-337","Nói triệu chứng kèm theo"],["pattern-347","Thuốc chưa sẵn sàng"],["pattern-357","Hỏi phê duyệt trước"],["pattern-367","Làm theo hướng dẫn"],["pattern-377","Không cảm thấy an toàn"],["pattern-387","Đổi địa chỉ"],["pattern-397","Hỏi đường cao tốc"],["pattern-407","Hỏi thời gian sửa"],["pattern-417","Hỏi ngày bắt đầu"],["pattern-427","Xin cuộc họp"],["pattern-437","Cho phép người khác đón"],["pattern-447","In tài liệu"],["pattern-457","Xin bản sao"],["pattern-467","Báo không nhận được hàng"],["pattern-477","Chia sẻ màn hình"],["pattern-497","Sửa thông tin sai"],["pattern-017","Chào đồng nghiệp"],["pattern-209","Báo thiếu món"],["pattern-289","Xác nhận an toàn"],["pattern-079","Dùng bản đồ"],["pattern-279","Đăng nhập hệ thống"],["pattern-199","Xin hóa đơn"],["pattern-259","Theo dõi hồ sơ"],["pattern-189","Thanh toán"],["pattern-309","Báo ốm"],["pattern-059","Xác nhận lịch"],["pattern-299","Tóm tắt quyết định"],["pattern-489","Giữ liên lạc"],["pattern-269","Hỏi bước tiếp theo"],["pattern-099","Chờ ít phút"],["pattern-319","Hỏi khấu trừ"],["pattern-009","Xác nhận điều vừa nghe"],["pattern-029","Nói về gia đình và nơi ở"],["pattern-039","Nói về món ăn"],["pattern-049","Sóng điện thoại kém"],["pattern-069","Xác nhận mã"],["pattern-089","Tàu bị chậm"],["pattern-109","Hành lý không xuất hiện"],["pattern-119","Không hiểu câu hỏi"],["pattern-129","Hỏi điều kiện thuê"],["pattern-139","Xin biên nhận"],["pattern-149","Báo vẫn chưa sửa xong"],["pattern-159","Hỏi hóa đơn cao"],["pattern-169","Đề nghị giúp đỡ"],["pattern-179","Chuẩn bị quần áo"],["pattern-219","Hỏi còn hàng"],["pattern-229","Yêu cầu cấp trên hỗ trợ"],["pattern-239","Hỏi phí"],["pattern-249","Xin bản hóa đơn chi tiết"],["pattern-329","Hỏi bước tiếp theo"],["pattern-339","Nói thuốc đang dùng"],["pattern-349","Hỏi thuốc tương đương"],["pattern-359","Khiếu nại yêu cầu bị từ chối"],["pattern-369","Báo nguy hiểm hiện tại"],["pattern-379","Không hiểu chỉ dẫn"],["pattern-389","Xin giải thích khi trượt"],["pattern-399","Nhận vé phạt"],["pattern-409","Từ chối hạng mục thêm"],["pattern-419","Hỏi xe buýt trường"],["pattern-429","Hỏi cách hỗ trợ ở nhà"],["pattern-439","Báo đến muộn"],["pattern-449","Hỏi sự kiện"],["pattern-459","Theo dõi hồ sơ"],["pattern-469","Chuyển tiếp thư"],["pattern-479","Tránh lừa đảo"],["pattern-499","Xin thêm hỗ trợ"],["pattern-019","Kết thúc cuộc gặp"]];
- let index=0;
- try{
-   const k='te-today-index-2';
-   index=Math.max(0,parseInt(localStorage.getItem(k),10)||0)%pool.length;
-   localStorage.setItem(k,String((index+1)%pool.length))
- }catch{}
- const [id,topic]=pool[index];
- return sessionOffer={id,topic:dailyTitle(id,topic)}
-}
-function mountFirstLesson(root, api) {
-  const pairs=[{"topic": "Chào buổi sáng", "ask": {"id": "pattern-011", "en": "Good morning. How are you today?", "vi": "Chào buổi sáng. Hôm nay bạn khỏe không?", "key": "pattern-011#english"}, "reply": {"id": "pattern-012", "en": "I'm doing well, thank you. How about you?", "vi": "Tôi khỏe, cảm ơn. Còn bạn thì sao?", "key": "pattern-012#english"}}, {"topic": "Bắt chuyện ở nơi công cộng", "ask": {"id": "pattern-013", "en": "Hi, is this seat taken?", "vi": "Chào bạn, chỗ này có người ngồi chưa?", "key": "pattern-013#english"}, "reply": {"id": "pattern-014", "en": "No, go ahead.", "vi": "Chưa, bạn cứ ngồi đi.", "key": "pattern-014#english"}}, {"topic": "Gặp đồng nghiệp mới", "ask": {"id": "pattern-015", "en": "It's nice to meet you.", "vi": "Rất vui được gặp bạn.", "key": "listen-24-neighbors.l24-h0#text"}, "reply": {"id": "pattern-016", "en": "Nice to meet you, too. Welcome to the team.", "vi": "Tôi cũng rất vui được gặp bạn. Chào mừng bạn vào nhóm.", "key": "pattern-016#english"}}, {"topic": "Chào đồng nghiệp", "ask": {"id": "pattern-017", "en": "How's your day going?", "vi": "Ngày hôm nay của bạn thế nào?", "key": "pattern-017#english"}, "reply": {"id": "pattern-018", "en": "It's going pretty well so far.", "vi": "Cho đến giờ thì khá ổn.", "key": "pattern-018#english"}}, {"topic": "Kết thúc cuộc gặp", "ask": {"id": "pattern-019", "en": "Have a good evening.", "vi": "Chúc bạn buổi tối vui vẻ.", "key": "pattern-019#english"}, "reply": {"id": "pattern-020", "en": "Thanks, you too. See you tomorrow.", "vi": "Cảm ơn, bạn cũng vậy. Hẹn gặp ngày mai.", "key": "pattern-020#english"}}], ids=pairs.map(x=>x.ask.id);
-  const cues=[
- ["How are you","I'm doing well","Tôi khỏe"],
- ["seat taken","go ahead","bạn cứ ngồi đi"],
- ["nice to meet you","too","cũng"],
- ["day going","so far","Cho đến giờ"],
- ["good evening","you too","bạn cũng vậy"]
-];
-  const memo=api.read()||{};
-  let i=ids.indexOf(memo.id), answered=i>=0&&memo.answered===true, started=false;
-  let hasPlace=i>=0, playing='', generation=0, warning='', failedSave=false, feedback='';
-  if(i<0)i=0;
-  const node=(tag,cls,txt)=>{
-    const v=document.createElement(tag);v.className='fg-'+cls;
-    if(txt!==undefined)v.textContent=txt;return v;
-  };
-  const button=(label,cls,run)=>{
-    const b=node('button',cls,label);b.type='button';
-    if(cls==='primary')b.prepend(glyph(label==='Hoàn tất'?'M4 13l5 5L20 6':'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1z M12 6v14'));
-    if(label==='Nói thử'){b.title=label;b.setAttribute('aria-label',label);b.textContent='';b.classList.add('fg-mic')}b.addEventListener('click',run);return b;
-  };
-  const pen='M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.3-3.4A8.5 8.5 0 1 1 21 11.5ZM9 11.5h.01M12.5 11.5h.01M16 11.5h.01';
-  const audioPath='M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14';
-  const glyph=path=>{
-    const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
-    for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))s.setAttribute(k,v);
-    p.setAttribute('d',path);s.appendChild(p);return s;
-  };
-  function keep(hidden=false,done=false){
-    failedSave=api.write({id:pairs[i].ask.id,answered,hidden,done})===false;
-  }
-  function sync(){
-    for(const b of root.querySelectorAll('[data-say]')){
-      const busy=playing===b.dataset.say;
-      if(b.dataset.busy===String(busy))continue;
-      b.dataset.busy=String(busy);
-      b.setAttribute('aria-label',busy?'Dừng':'Nghe lại '+b.dataset.label);
-      b.title=busy?'Dừng':'Nghe lại';
-      b.replaceChildren(glyph(busy?'M6 6h12v12H6z':audioPath));
-    }
-    const note=root.querySelector('.fg-warn');
-    if(note)note.textContent=warning||(failedSave?'Chưa lưu được vị trí học trên máy này.':'');
-  }
-  function stop(){
-    generation++;if(playing)api.stop();playing='';sync()
-  }
-  function showAnswerArea(){
-    const group=root.querySelector('.fg-goal');
-    if(!group)return;
-    const tabs=document.getElementById('tabs');
-    const bottom=tabs&&tabs.getClientRects().length?Math.min(innerHeight,tabs.getBoundingClientRect().top):innerHeight;
-    const area=group.getBoundingClientRect();
-    // Keep the reply clear of fixed navigation on short or landscape displays.
-    const delta=Math.min(area.bottom-bottom+10, area.top-70);
-    if(delta>0&&area.top>70)window.scrollBy(0,Math.ceil(delta));
-  }
-  async function say(row, next){
-    const same=playing===row.id;stop();
-    if(same)return;
-    const id=generation;
-    warning='';playing=row.id;sync();
-    let ok=false;
-    try{ok=await api.play(row)}catch{}
-    if(generation!==id||!root.isConnected)return;
-    playing='';
-    if(ok&&next&&!document.hidden){showAnswerArea();return say(next)}
-    if(!ok)warning='Chưa phát được. Chạm loa để nghe lại.';
-    sync();
-  }
-  function line(row,title){
-    const group=node('div','line'),top=node('div','head');
-    const b=button('','speaker',()=>say(row));b.dataset.say=row.id;b.dataset.label=row.en;
-    if(title==='Bạn nói theo')top.append(node('span','role','Câu đáp'));
-    const text=node('p','en',row.en);text.lang='en-US';
-    text.addEventListener('click',()=>{if(!window.getSelection()?.toString().trim())say(row)});
-    const content=node('div','copy');if(top.childElementCount)content.append(top);content.append(text);
-    const meaning=node('p','vi',row.vi);meaning.hidden=true;
-    const tr=button('','translate',()=>{meaning.hidden=!meaning.hidden;update()});
-    function update(){tr.setAttribute('aria-label',tr.title=meaning.hidden?'Xem nghĩa':'Ẩn nghĩa');tr.setAttribute('aria-expanded',String(!meaning.hidden))}
-    tr.append(glyph('M2 5h12M8 2v3M4 8c1 3 4 6 8 8M12 5c-1 6-5 10-10 12M12 21l5-13 5 13m-8-4h6'));
-    update();group.append(content,b,tr,meaning);return group
-  }
-  function enter(j){
-    stop();started=true;
-    if(j!==i)answered=false;
-    i=j;hasPlace=true;feedback='';keep();draw(true);
-    say(answered?pairs[i].reply:pairs[i].ask,answered?null:pairs[i].reply)
-  }
-  function finish(done){
-    stop();keep(true,done);api.browse(done)
-  }
-  function draw(move=false){
-    const pair=pairs[i], correct=pair.reply;
-    const main=node('section','lesson');main.setAttribute('aria-label','Chào hỏi');
-    const top=node('div','top'),title=node('h1','title',pair.topic);title.tabIndex=-1;
-    top.append(title,node('span','count',(i+1)+' / '+pairs.length));
-    const rail=node('div','track');rail.setAttribute('aria-hidden','true');
-    for(let j=0;j<pairs.length;j++)rail.append(node('span',j<i||j===i&&answered?'complete':j===i?'current':'remaining'));
-    main.append(top,rail,line(pair.ask,'Nghe mẫu'));
-    if(answered)main.append(line(correct,'Bạn nói theo'));
-    if(!started){
-      
-      main.append(button(hasPlace?'Tiếp tục học':'Học từ đầu','primary',()=>enter(i)))
-    }else if(answered){
-      const focus=node('p','anchor',cues[i][1]+' · '+cues[i][2]);
-      focus.addEventListener('click',()=>say(correct));
-
-      const echo=button('Nói thử','coach',()=>{stop();api.studio('echo',correct)});
-      echo.prepend(glyph('M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6'));
-      main.append(echo);
-      main.append(button(i===pairs.length-1?'Hoàn tất':'Câu tiếp theo','primary',()=>i===pairs.length-1?finish(true):enter(i+1)))
-    }else{
-      const goal=node('div','goal');
-      const cue=node('div','head');
-      const repeat=button('','speaker',()=>say(correct));
-      repeat.dataset.say=correct.id;repeat.dataset.label='câu đáp';
-      cue.append(node('p','instruction','Nghe và chọn câu đáp'),repeat);
-      const note=node('p','target',correct.vi);note.hidden=true;
-      const tr=button('','translate',()=>{note.hidden=!note.hidden;tr.setAttribute('aria-label',tr.title=note.hidden?'Xem nghĩa câu đáp':'Ẩn nghĩa câu đáp');tr.setAttribute('aria-expanded',String(!note.hidden))});
-      tr.setAttribute('aria-label',tr.title='Xem nghĩa câu đáp');tr.setAttribute('aria-expanded','false');
-      tr.append(glyph('M2 5h12M8 2v3M4 8c1 3 4 6 8 8M12 5c-1 6-5 10-10 12M12 21l5-13 5 13m-8-4h6'));
-      cue.append(tr);goal.append(cue,note);
-      const other=pairs[[1,4,3,2,0][i]].reply;
-      const items=[0,3,4].includes(i)?[correct,other]:[other,correct];
-      const hint=node('p','hint',feedback);hint.setAttribute('role','status');
-      for(const x of items){
-        const b=button('','choice',()=>{
-          if(x.id!==correct.id){feedback='“'+x.en+'” nghĩa là “'+x.vi+'”';hint.textContent='Nghe “'+cues[i][0]+'”. Tìm câu có “'+cues[i][1]+'”.';showAnswerArea();return}
-          stop();answered=true;feedback='';keep();draw(true);say(correct);
-        });
-        const label=node('span','option',x.en);label.lang='en-US';b.append(glyph(pen),label);goal.append(b)
-      }
-      goal.append(hint);main.append(goal)
-    }
-    const warn=node('p','warn');warn.setAttribute('role','status');
-    if(!started){
-      const topic=todayOffer(),alternate=button(topic.topic,'coach',()=>{stop();api.studio('daily',topic)});
-      alternate.dataset.today=topic.id;alternate.title='Luyện hội thoại';alternate.setAttribute('aria-label','Luyện hội thoại · '+topic.topic);
-      alternate.prepend(glyph('M3 14v-2a9 9 0 0 1 18 0v2M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z'));
-      main.append(alternate)
-    }
-    if(started&&answered)main.append(button('Luyện nói','coach',()=>{stop();api.studio('choose')}));
-    main.append(warn);
-    if(started)main.append(button('Quay lại','browse',()=>{stop();started=false;feedback='';draw(true)}));
-    else if(root.closest('.fg-home'))main.append(button('Xem các bài học','browse',()=>{stop();location.assign('/hoc#learning')}));
-    root.replaceChildren(main);sync();
-    if(move){title.focus({preventScroll:true});if(main.getBoundingClientRect().top<0)main.scrollIntoView({block:'start'})}
-  }
-  if(api.restore&&answered)started=true;
-  draw();
-  return stop;
-}
-
-;(function(){
- const key='te-first-v2';
- const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};
- function write(x){
-   try{localStorage.setItem(key,JSON.stringify(x));return true}catch{return false}
- }
- const home=document.getElementById('home'),main=document.createElement('div');
- main.className='fg-host fg-home';
- const wordmark=document.createElement('div');wordmark.className='fg-brand';
- const img=document.createElement('img');img.src='/english/icon.png';img.width=36;img.height=36;img.alt='';
- wordmark.append(img,document.createTextNode('Thuận English'));
- const surface=document.createElement('div');main.append(wordmark,surface);home.prepend(main);
- let cancel;
- function show(open){
-   cancel?.();main.hidden=!open;home.classList.toggle('fg-open',open);
-   if(!open)return;
-   cancel=mountFirstLesson(surface,{read,write,
-     play:row=>new Promise(resolve=>{
-       const ref=quickSounds.get(row.en);
-       if(!ref)return resolve(false);
-       studyVoice.play(row.en,'en-US',speed,resolve,()=>bytes(ref))
-     }),
-     studio:(mode,row)=>{
-       try{sessionStorage.setItem('te-coach-once',JSON.stringify({mode,id:row?.id}))}catch{}
-       location.assign('/hoc#today')
-     },
-     stop:()=>studyVoice.stop(),
-     browse:done=>{show(false);if(done)location.assign('/hoc#today');else {restoreLabel();document.getElementById('begin').focus()}}
-   })
- }
- const begin=document.getElementById('begin');
- // Reopening the catalogue must not abandon a half-finished guided turn.
- function restoreLabel(){
-   const mark=read();
-   if(mark.hidden&&!mark.done&&mark.id&&document.getElementById('beginText').textContent==='Học từ đầu')
-     document.getElementById('beginText').textContent='Tiếp tục học'
- }
- begin.addEventListener('click',ev=>{
-   const mark=read();
-   if(!mark.hidden||mark.done||!mark.id||hasCurrentLesson())return;
-   try{
-     const old=JSON.parse(localStorage.getItem('thuanEnglishPublicV1'))||{};
-     if(old.placement||Object.keys(old.completed||{}).length)return
-   }catch{}
-   ev.preventDefault();ev.stopImmediatePropagation();stop();
-   write({...mark,hidden:false});show(true);
-   surface.querySelector('.fg-primary').click()
- },true);
- function init(){
-   let ongoing=false;
-   try{
-     const s=JSON.parse(localStorage.getItem('thuanEnglishPublicV1'))||{};
-     ongoing=!!(s.placement||Object.keys(s.completed||{}).length||localStorage.getItem('te-last-1')||Number(localStorage.getItem('te-xp-1'))>0||saved.last)
-   }catch{}
-   const mark=read();
-   show(!ongoing&&!mark.hidden&&!mark.done);if(!ongoing)restoreLabel();
- }
- init();
- addEventListener('pageshow',e=>{if(e.persisted)init()});
- addEventListener('pagehide',()=>cancel?.());
- document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel?.()});
 })();
 
 </script></body></html>
