@@ -260,6 +260,192 @@ button.tool-action{display:flex;gap:12px;align-items:center;justify-content:flex
 .developer-credit>*{display:block}
 .developer-credit small,.developer-credit span{color:var(--muted)}
 .developer-credit strong{font-size:1.12em;letter-spacing:-.015em}
+
+.fg-host{--fg-ink:#192d44;--fg-note:#506077;--fg-seam:#d8e1eb;--fg-tint:#0b60be;--fg-wash:#e7f1fd;--fg-solid:#115cb3;--fg-white:#0f172a;color:var(--fg-ink);width:100%;max-width:none;box-sizing:border-box;text-align:left;position:relative;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.fg-host *{box-sizing:border-box;letter-spacing:normal;overflow-wrap:anywhere}
+.fg-host button{appearance:none;border:none;height:auto;margin:0;box-shadow:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;font:inherit;line-height:1.4;min-height:48px;text-align:left;text-transform:none;text-decoration:none;padding:0;color:inherit;background:none;cursor:pointer;transition:color .14s,background-color .14s;touch-action:manipulation;transform:none;border-radius:0;white-space:normal}
+.fg-host button:focus-visible{outline:3px solid var(--fg-tint);outline-offset:3px}
+.fg-host svg{width:23px;height:23px;flex:none;pointer-events:none}
+.fg-host .fg-lesson{max-width:620px;width:100%;padding:12px 0 28px;margin:0 auto;background:none;box-shadow:none;border:none;display:flex;flex-direction:column;gap:0;line-height:1.5}
+.fg-host p,.fg-host h1{margin:0;text-align:left;line-height:1.45;color:inherit;font-size:1em;font-weight:400}
+.fg-host .fg-top,.fg-host .fg-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fg-host .fg-title,.fg-host .fg-role{font-size:1em;font-weight:650;outline:none}
+.fg-host .fg-role,.fg-host .fg-choice svg{color:var(--fg-tint)}
+.fg-host .fg-count{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--fg-note);font-size:.9em}
+.fg-host .fg-track{display:flex;gap:6px;margin-top:13px}
+.fg-host .fg-track>span{border-radius:2px;height:4px;background:var(--fg-seam);flex:1}
+.fg-host .fg-track .fg-current{background:var(--fg-tint)}.fg-host .fg-track .fg-complete{background:#24967b}
+.fg-host .fg-line{padding:14px 0 22px}
+.fg-host .fg-line+.fg-line,.fg-host .fg-goal{border-top:1px solid var(--fg-seam)}
+.fg-host .fg-speaker{color:var(--fg-tint);width:48px;border-radius:50%;justify-content:center}
+.fg-host .fg-en{font-size:clamp(1.32em,4.6vw,1.85em);font-weight:650;line-height:1.24;letter-spacing:-.022em;text-wrap:balance}
+.fg-host .fg-vi{margin-top:8px;color:var(--fg-note);font-size:1.06em}
+.fg-host .fg-primary{font-weight:650;color:var(--fg-white);background:var(--fg-solid);min-height:54px;border-radius:13px;justify-content:center;padding:12px 20px;text-align:center;width:100%;font-size:1.09em}
+.fg-host .fg-browse{margin:8px auto 0;justify-content:center;padding:4px 8px;color:var(--fg-tint);font-size:.94em;font-weight:550}
+.fg-host .fg-goal{padding-top:6px}.fg-host .fg-instruction{margin-top:0;color:var(--fg-note);font-size:.95em}
+.fg-host .fg-target{font-weight:600;font-size:1.13em;padding:4px 0 14px}
+.fg-host .fg-choice{width:100%;font-size:1.07em;padding:14px 5px;border-top:1px solid var(--fg-seam);min-height:60px}
+.fg-host .fg-choice+.fg-choice{border-bottom:1px solid var(--fg-seam)}
+.fg-host .fg-hint:not(:empty),.fg-host .fg-warn:not(:empty){color:var(--fg-note);margin-top:15px;font-size:.98em}
+@media(hover:hover){.fg-host .fg-choice:hover,.fg-host .fg-speaker:hover{background:var(--fg-wash);color:var(--fg-tint)}.fg-host .fg-browse:hover{text-decoration:underline}.fg-host .fg-primary:hover{background:#0d4d98}}
+.fg-host button:active{opacity:.8}
+@media(prefers-reduced-motion:reduce){.fg-host button{transition:none}}
+.fg-host .fg-speaker[aria-label="Dừng"] svg{fill:currentColor}
+.fg-host .fg-goal,.fg-host .fg-primary,.fg-host .fg-choice,.fg-host .fg-hint{scroll-margin-block:64px 88px}
+.fg-host .fg-choice{scroll-margin-top:64px;scroll-margin-bottom:94px}
+@media(max-width:390px),(max-height:650px){
+ .fg-host .fg-lesson{padding-top:0}
+ .fg-host .fg-top .fg-title{font-size:1em;line-height:1.25;letter-spacing:0}
+ .fg-host .fg-line{padding:3px 0 10px}
+ .fg-host .fg-en{font-size:1.25em}
+ .fg-host .fg-vi{margin-top:4px;font-size:1em}
+ .fg-host .fg-goal{padding-top:0}
+ .fg-host .fg-target{padding:0 0 8px;font-size:1.06em}
+ .fg-host .fg-choice{font-size:1em;padding:9px 3px;min-height:51px;gap:10px}
+ .fg-host .fg-track{margin-top:7px}
+}
+/* A short phone already has a fixed app bar. Preserve the topic for screen
+   readers without leaving part of it underneath the bar during a reply. */
+@media(max-height:620px){
+ .fg-host:not(.fg-home) .fg-lesson:has(.fg-goal) .fg-top{
+   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+ }
+ .fg-host:not(.fg-home) .fg-lesson:has(.fg-goal) .fg-track{margin-top:0}
+}
+
+.fg-host .fg-coach{min-height:48px;justify-content:center;text-align:center;color:var(--fg-tint);background:none;font-weight:600;padding:8px 16px;margin:0 auto}
+.fg-host .fg-anchor{color:var(--fg-tint);font-size:1.06em;font-weight:600;line-height:1.5;margin:6px 0}
+.fg-host .fg-lead{font-size:1.06em;color:var(--fg-note);margin:0 0 10px;line-height:1.5}
+.fg-host button{touch-action:manipulation}
+@media (prefers-reduced-motion:no-preference){
+.fg-host .fg-goal,.fg-host .fg-line+.fg-line,.talk-studio>.english{animation:te-reveal .14s ease-out}
+.fg-host .fg-track span,.fg-host button{transition:background-color .13s ease-out,color .13s ease-out}
+@keyframes te-reveal{from{opacity:.62}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){.fg-host *,.talk-studio *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.talk-studio{max-width:640px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:15px;padding:6px 0 36px;overflow-wrap:anywhere}
+.talk-studio p,.talk-studio h3{margin:0;line-height:1.45}
+.talk-studio .english{font-size:clamp(1.45rem,4vw,2rem);font-weight:650;letter-spacing:-.02em}
+.talk-studio .translation{font-size:1.1rem}
+.talk-studio select{width:100%;max-width:100%;text-overflow:ellipsis;font:inherit;min-height:50px;padding:8px;border-radius:10px;color:inherit;background:transparent;border:1px solid currentColor}
+.talk-studio summary,.talk-studio button,.studio-launch button{min-height:48px;cursor:pointer;touch-action:manipulation}
+.talk-studio summary{padding:12px 0}
+.talk-studio .talk-status:empty,.talk-studio [hidden]{display:none!important}
+.talk-step,.studio-launch{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.talk-take{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.talk-take audio{width:100%}
+.talk-studio .talk-scenes{display:grid;gap:8px}
+.talk-studio .link-button{border-radius:0;box-shadow:none;border:0;border-bottom:1px solid #8196ad55;background:transparent;text-align:left;white-space:normal}
+
+.talk-daily{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.talk-daily h3{font-size:1.25rem}
+.talk-daily details{border:0;background:none;padding:0;box-shadow:none}
+.talk-daily summary{font-weight:600}
+.talk-daily .translation{margin-top:8px}
+.talk-daily [role=status]:empty{display:none}
+
+.fg-host .fg-en,.fg-host .fg-anchor,.english,.ielts-en,[data-read-en]{cursor:pointer;touch-action:manipulation}
+@media (hover:hover){.fg-host .fg-en:hover,.english:hover,.ielts-en:hover,[data-read-en]:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}}
+
+/* Separate titles, bilingual text and controls. */
+.fg-host .fg-lesson .fg-line{display:flex;align-items:flex-start;gap:12px;padding:24px 0}
+.fg-host .fg-line .fg-copy{min-width:0;flex:1}
+.fg-host .fg-line .fg-head{min-height:0;margin:0 0 6px}
+.fg-host .fg-line .fg-role,.fg-host .fg-top .fg-title{color:var(--fg-note);font-weight:600}
+.fg-host .fg-line .fg-en{margin:0;line-height:1.25;cursor:pointer;overflow-wrap:anywhere}
+.fg-host .fg-line .fg-vi{font-size:1.02em;line-height:1.45;margin:8px 0 0}
+.fg-host button.fg-speaker{flex:0 0 48px;height:48px;background:var(--fg-wash);border-radius:50%;padding:0}
+.fg-host .fg-lesson button.fg-coach{display:flex;width:100%;gap:10px;align-items:center;justify-content:center;padding:11px 12px;min-height:50px;border-radius:12px;margin:12px 0;background:var(--fg-wash);color:var(--fg-tint);font-size:.98em;line-height:1.4}
+.fg-host .fg-lesson button.fg-coach svg{flex:none;width:21px}
+.fg-host .fg-lesson button.fg-browse{display:flex;min-height:46px;align-items:center;justify-content:center;text-decoration:underline;text-underline-offset:4px}
+.fg-host .fg-lesson button.fg-primary{width:100%;min-height:52px}
+.fg-host button:focus-visible,.shelf button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+#screen .shelf,main .shelf{--line:rgba(118,142,166,.28);--tap:#1261bc;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;display:block;text-align:left;grid-column:1/-1}
+.shelf h1{font-size:1.52em;font-weight:700;line-height:1.3;letter-spacing:-.02em;margin:0 0 12px}
+.shelf .shelf-bar{display:flex;gap:0;align-items:stretch;margin:0 0 10px}
+.shelf .shelf-list{display:block}
+.shelf .shelf-bar button.shelf-tab,.shelf .shelf-list button.shelf-entry{appearance:none;box-sizing:border-box;font-family:inherit;box-shadow:none;background:transparent;color:inherit;cursor:pointer;position:static;letter-spacing:0;border:0;border-radius:0;margin:0;min-width:0;line-height:1.35;height:auto;transform:none;white-space:normal}
+.shelf .shelf-bar button.shelf-tab{flex:1;justify-content:center;font-size:.94em;font-weight:500;text-align:center;padding:8px 2px;min-height:48px;box-shadow:inset 0 -1px var(--line)}
+.shelf .shelf-bar button[aria-pressed=true]{color:var(--tap);font-weight:680;box-shadow:inset 0 -3px currentColor}
+.shelf .shelf-list button.shelf-entry{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;width:100%;gap:15px;padding:12px 7px;min-height:56px;font-size:1.03em;font-weight:570;border-bottom:1px solid var(--line)}
+.shelf .shelf-list button.shelf-entry svg{height:23px;width:23px;display:block;flex:none;stroke:var(--tap);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.shelf .shelf-list button.shelf-entry span{display:block;min-width:0;overflow-wrap:anywhere}
+.shelf .shelf-list button.shelf-entry:after,.shelf .shelf-list button.shelf-entry:before{display:none}
+@media(hover:hover){.shelf .shelf-list button.shelf-entry:hover,.shelf .shelf-bar button.shelf-tab:hover{background:rgba(94,157,216,.10)}}
+.shelf .shelf-list button.shelf-entry:active{background:rgba(94,157,216,.18)}
+@media(prefers-color-scheme:dark){#screen .shelf,main .shelf{--tap:#83c5ff}}
+/* Inline lesson controls. Keep the target stable even when the text wraps. */
+.fg-host .fg-lesson .fg-line{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;column-gap:0;row-gap:0;align-items:start;padding:18px 0}
+.fg-host .fg-line .fg-copy{padding:8px 5px 2px 0}
+.fg-host .fg-lesson .fg-line .fg-en{font-size:clamp(1.12em,3.5vw,1.34em);line-height:1.36;letter-spacing:-.012em;text-wrap:pretty}
+.fg-host .fg-lesson .fg-top .fg-title{font-size:.93em;font-weight:570;letter-spacing:0;line-height:1.45}
+.fg-host .fg-line .fg-vi{grid-column:1/-1;margin:4px 0 0;font-size:.99em}
+.fg-host [hidden],#screen .inline-pair>[hidden]{display:none!important}
+.fg-host .fg-lesson button.fg-speaker,.fg-host .fg-lesson button.fg-translate,.fg-host .fg-lesson button.fg-mic{
+ display:inline-flex;justify-content:center;align-items:center;background:transparent;box-shadow:none;color:var(--fg-tint);border:none;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;cursor:pointer}
+.fg-host .fg-lesson button.fg-translate[aria-expanded=true]{background:var(--fg-wash);border-radius:10px}
+.fg-host .fg-lesson button svg{display:block;flex:none;width:18px;height:18px}
+.fg-host .fg-lesson .fg-head .fg-instruction{flex:1;min-width:0}
+.fg-host .fg-lesson .fg-goal .fg-head{display:flex;flex-wrap:nowrap;gap:0;align-items:center}
+.fg-host .fg-lesson button.fg-primary,.fg-host .fg-lesson button.fg-coach:not(.fg-mic),.fg-host .fg-lesson button.fg-browse{
+ display:flex;width:fit-content;max-width:100%;min-height:44px;height:auto;gap:10px;text-align:left;justify-content:flex-start;align-items:center;background:transparent;color:var(--fg-tint);font-size:.96em;font-weight:570;padding:7px 0;border:0;box-shadow:none;margin:4px 0;border-radius:0;text-decoration:none;cursor:pointer;line-height:1.36}
+.fg-host .fg-lesson button.fg-primary{font-weight:670}
+.fg-host .fg-lesson button.fg-browse{color:var(--fg-note);font-size:.9em}
+.fg-host .fg-lesson .fg-translate svg,.fg-host .fg-lesson .fg-speaker svg{width:18px;height:18px}
+.fg-host .fg-lesson button.fg-primary + button.fg-coach:not(.fg-mic){margin-top:10px;border-top:1px solid var(--fg-seam);padding-top:12px;width:100%}
+#screen{--line-tap:#1058b4;--line-rule:rgba(117,142,170,.24)}
+#screen .shelf{--tap:var(--line-tap)}
+#screen .inline-pair{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0;width:100%;margin:0;padding:0;text-align:left}
+#screen .inline-en{min-width:0;display:flex;align-items:center;min-height:44px;padding:0 4px 0 0;overflow-wrap:anywhere}
+#screen .inline-en>:is(.english,.word-headword,.word-audio,p){margin:0;padding:5px 0;text-align:left;line-height:1.4;overflow-wrap:anywhere;min-width:0;background:transparent;border:0;box-shadow:none}
+#screen .inline-tools,#screen .clip-label{display:flex;gap:0;align-items:center;flex-wrap:nowrap;justify-content:flex-end}
+#screen .inline-tools{min-width:44px}
+#screen .inline-pair>:is(.translation,.meaning,.meaning-help){grid-column:1/-1;border:0;margin:1px 0 8px;padding:0;background:none;text-align:left;font-weight:400}
+#screen .inline-pair .meaning-help summary{display:none}
+#screen button.symbol:not(.header-icon),#screen .item button.symbol.primary,#screen .card button.symbol.primary{
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;padding:0;gap:0;margin:0;vertical-align:middle;color:var(--line-tap);background:none;border:none;box-shadow:none;cursor:pointer}
+#screen button.symbol svg{width:18px;height:18px;flex:none}
+#screen button.symbol[aria-expanded=true]{background:rgba(86,143,214,.13);border-radius:10px}
+#screen :is(.item,.clip-lesson,.career-entry,.prep-row){border:0;border-bottom:1px solid var(--line-rule);background:none;border-radius:0;padding:12px 0;box-shadow:none;margin:0}
+#screen .clip-label{justify-content:space-between}
+#screen .clip-label h2{font-size:.92em;font-weight:550;margin:0;color:inherit;opacity:.76}
+#screen .clip-lesson .speech-lines{margin:0;padding:0;display:block}
+#screen .clip-lesson .speech-lines .english{font-size:1.07em;font-weight:610;line-height:1.42}
+#screen .career-entry,#screen .clip-label,.driver-steps .prep-row summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#screen .career-entry h2{margin:0;font-size:1em}
+#screen .item:has(>button.symbol[data-hint="Luyện hội thoại"]),#screen .item:has(>button.symbol[data-hint="Luyện cả hai vai"]),#screen .item:has(>button.symbol[data-hint="Nghe & luyện"]){position:relative;padding-right:46px}
+#screen .item>button.symbol:is([data-hint="Luyện hội thoại"],[data-hint="Luyện cả hai vai"],[data-hint="Nghe & luyện"]){position:absolute;top:12px;right:0}
+#screen .item:has(>.inline-pair)>button.symbol:is([data-hint="Luyện cả hai vai"],[data-hint="Nghe & luyện"]){top:calc(12px + 1.48em)}
+#screen .driver-steps{display:block;max-width:660px}
+#screen .driver-steps>.check-row{display:flex;align-items:center;min-height:50px;gap:12px;cursor:pointer;font-size:.96em;margin:0;padding:6px 0}
+#screen .driver-steps input[type="checkbox"]{flex:none;width:20px;height:20px;accent-color:var(--line-tap)}
+#screen .driver-steps .prep-row{padding:0}
+#screen .driver-steps .prep-row summary{min-height:48px;cursor:pointer;list-style:none;color:var(--line-tap);font-weight:540;font-size:1em}
+#screen .prep-row summary::-webkit-details-marker{display:none}
+#screen .driver-steps .prep-row summary:after{content:'+';font-size:1.12em}
+#screen .driver-steps .prep-row[open] summary:after{content:'−'}
+#screen .driver-steps>button{color:var(--line-tap);display:inline-flex;min-height:44px;background:transparent;box-shadow:none;border:0;padding:8px 16px 8px 0;justify-content:flex-start;width:auto}
+#screen button.primary:not(.symbol):not(.fg-primary),#screen .card button:not(.symbol):not(.link-button):not(.task):not(.choice):not(.word-audio):not([role=tab]){width:auto;max-width:100%;height:auto;min-height:44px;line-height:1.35;padding:7px 10px;font-size:.95em;white-space:normal;box-shadow:none}
+#screen .card button:not(.symbol):not(.link-button):not(.task):not(.choice):not(.word-audio):not([role=tab]):not(.primary){background:none;color:var(--line-tap);border:none;border-radius:0}
+@media(hover:hover){#screen button.symbol:hover,.fg-host .fg-lesson button:hover{background:rgba(97,155,220,.13);border-radius:9px}}
+
+#screen .speech-lines .coach-note[hidden]{display:none!important}
+#screen .card button.career-link.symbol.primary{display:flex;justify-content:space-between;width:100%;max-width:none;flex:auto;min-height:48px;height:auto;gap:12px;cursor:pointer}
+#screen .career-link h2{flex:1;text-align:left;color:inherit;font-size:1em;line-height:1.35}
+#screen .career-entry{padding:3px 0}
+#screen .inline-pair .inline-tools button.symbol{min-height:44px;width:44px;min-width:44px}
+#screen .clip-lesson .speech-lines .inline-en{align-items:start}
+#screen .clip-lesson .speech-lines .english{padding:8px 0 4px}
+#screen .item>.row:has(button.inline-action){gap:6px;min-height:44px}
+#screen .card:has(input[type=range]) label:has(input[type=range]){flex:1}
+#screen .item .inline-pair{position:static}
+#screen .driver-steps > button{padding-right:18px}
+#screen .card .symbol[data-hint="Nghe thử giọng Mỹ"]{margin:0}
+#screen .studio-launch{border-top:1px solid var(--line-rule);margin-top:12px}
+#screen .card button.symbol svg,#screen button.symbol svg{height:19px;width:19px}
+#screen button.symbol{touch-action:manipulation}
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color-scheme:dark;--base:#0f172a;--accent:#2563eb;--blue:#90bfff;--line:#2e405b;--muted:#bac9dc;--navy:#f4f8ff;--surface:#192941;background:var(--base);scroll-padding-block:78px 110px}
 :root.large{font-size:18px}
 [hidden]{display:none!important}
@@ -366,6 +552,121 @@ button.newLesson-link{background:#233555;color:#ffda95;border-color:transparent}
 
 #screen .path-start .translation{margin:-6px 0 16px;color:var(--muted);font-weight:400}
 #screen .path-start .eyebrow{letter-spacing:0;text-transform:none}
+
+#home.fg-open{display:block!important;box-sizing:border-box;height:auto!important;min-height:100svh;max-height:none;max-width:none;margin:0 auto;overflow:visible;padding:0 22px}
+#home.fg-open>*:not(.fg-host),#home.fg-open::before,#home.fg-open::after,#home .fg-host[hidden]{display:none!important}
+html:has(#home.fg-open),body:has(#home.fg-open),body:has(#home.fg-open) main{overflow:auto;height:auto;max-height:none}
+.fg-home{color-scheme:dark;font-size:clamp(18px,1.55vw,21px);padding-top:max(16px,env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}
+.fg-host.fg-home,.fg-host.fg-web{--fg-ink:#f6f8ff;--fg-note:#becce0;--fg-tint:#95caff;--fg-solid:#2366cb;--fg-seam:#344862;--fg-wash:#192c46;--fg-white:#fff}
+.fg-host.fg-home .fg-brand{width:100%;max-width:920px;margin:0 auto clamp(20px,7vh,88px);display:flex;align-items:center;gap:10px;color:var(--fg-ink);font-weight:650;font-size:18px}
+.fg-host .fg-brand img{display:block;border-radius:9px}
+#home.fg-open .fg-lesson{position:static;min-height:0;height:auto;max-width:620px;display:flex;text-align:left;padding:0 0 30px}
+html.large .fg-home{font-size:23px}
+@media(max-width:600px){.fg-host.fg-home .fg-brand{margin-bottom:20px}#home.fg-open{padding:0 18px}}
+@media(max-height:470px){.fg-host.fg-home .fg-brand{margin-bottom:8px}.fg-home .fg-line{padding:4px 0 12px}}
+
+/* Separate titles, bilingual text and controls. */
+.fg-host .fg-lesson .fg-line{display:flex;align-items:flex-start;gap:12px;padding:24px 0}
+.fg-host .fg-line .fg-copy{min-width:0;flex:1}
+.fg-host .fg-line .fg-head{min-height:0;margin:0 0 6px}
+.fg-host .fg-line .fg-role,.fg-host .fg-top .fg-title{color:var(--fg-note);font-weight:600}
+.fg-host .fg-line .fg-en{margin:0;line-height:1.25;cursor:pointer;overflow-wrap:anywhere}
+.fg-host .fg-line .fg-vi{font-size:1.02em;line-height:1.45;margin:8px 0 0}
+.fg-host button.fg-speaker{flex:0 0 48px;height:48px;background:var(--fg-wash);border-radius:50%;padding:0}
+.fg-host .fg-lesson button.fg-coach{display:flex;width:100%;gap:10px;align-items:center;justify-content:center;padding:11px 12px;min-height:50px;border-radius:12px;margin:12px 0;background:var(--fg-wash);color:var(--fg-tint);font-size:.98em;line-height:1.4}
+.fg-host .fg-lesson button.fg-coach svg{flex:none;width:21px}
+.fg-host .fg-lesson button.fg-browse{display:flex;min-height:46px;align-items:center;justify-content:center;text-decoration:underline;text-underline-offset:4px}
+.fg-host .fg-lesson button.fg-primary{width:100%;min-height:52px}
+.fg-host button:focus-visible,.shelf button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+#screen .shelf,main .shelf{--line:rgba(118,142,166,.28);--tap:#1261bc;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;display:block;text-align:left;grid-column:1/-1}
+.shelf h1{font-size:1.52em;font-weight:700;line-height:1.3;letter-spacing:-.02em;margin:0 0 12px}
+.shelf .shelf-bar{display:flex;gap:0;align-items:stretch;margin:0 0 10px}
+.shelf .shelf-list{display:block}
+.shelf .shelf-bar button.shelf-tab,.shelf .shelf-list button.shelf-entry{appearance:none;box-sizing:border-box;font-family:inherit;box-shadow:none;background:transparent;color:inherit;cursor:pointer;position:static;letter-spacing:0;border:0;border-radius:0;margin:0;min-width:0;line-height:1.35;height:auto;transform:none;white-space:normal}
+.shelf .shelf-bar button.shelf-tab{flex:1;justify-content:center;font-size:.94em;font-weight:500;text-align:center;padding:8px 2px;min-height:48px;box-shadow:inset 0 -1px var(--line)}
+.shelf .shelf-bar button[aria-pressed=true]{color:var(--tap);font-weight:680;box-shadow:inset 0 -3px currentColor}
+.shelf .shelf-list button.shelf-entry{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;width:100%;gap:15px;padding:12px 7px;min-height:56px;font-size:1.03em;font-weight:570;border-bottom:1px solid var(--line)}
+.shelf .shelf-list button.shelf-entry svg{height:23px;width:23px;display:block;flex:none;stroke:var(--tap);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.shelf .shelf-list button.shelf-entry span{display:block;min-width:0;overflow-wrap:anywhere}
+.shelf .shelf-list button.shelf-entry:after,.shelf .shelf-list button.shelf-entry:before{display:none}
+@media(hover:hover){.shelf .shelf-list button.shelf-entry:hover,.shelf .shelf-bar button.shelf-tab:hover{background:rgba(94,157,216,.10)}}
+.shelf .shelf-list button.shelf-entry:active{background:rgba(94,157,216,.18)}
+@media(prefers-color-scheme:dark){#screen .shelf,main .shelf{--tap:#83c5ff}}
+
+#screen .shelf, main .shelf{--tap:#83ceff}
+/* Inline lesson controls. Keep the target stable even when the text wraps. */
+.fg-host .fg-lesson .fg-line{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;column-gap:0;row-gap:0;align-items:start;padding:18px 0}
+.fg-host .fg-line .fg-copy{padding:8px 5px 2px 0}
+.fg-host .fg-lesson .fg-line .fg-en{font-size:clamp(1.12em,3.5vw,1.34em);line-height:1.36;letter-spacing:-.012em;text-wrap:pretty}
+.fg-host .fg-lesson .fg-top .fg-title{font-size:.93em;font-weight:570;letter-spacing:0;line-height:1.45}
+.fg-host .fg-line .fg-vi{grid-column:1/-1;margin:4px 0 0;font-size:.99em}
+.fg-host [hidden],#screen .inline-pair>[hidden]{display:none!important}
+.fg-host .fg-lesson button.fg-speaker,.fg-host .fg-lesson button.fg-translate,.fg-host .fg-lesson button.fg-mic{
+ display:inline-flex;justify-content:center;align-items:center;background:transparent;box-shadow:none;color:var(--fg-tint);border:none;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;cursor:pointer}
+.fg-host .fg-lesson button.fg-translate[aria-expanded=true]{background:var(--fg-wash);border-radius:10px}
+.fg-host .fg-lesson button svg{display:block;flex:none;width:18px;height:18px}
+.fg-host .fg-lesson .fg-head .fg-instruction{flex:1;min-width:0}
+.fg-host .fg-lesson .fg-goal .fg-head{display:flex;flex-wrap:nowrap;gap:0;align-items:center}
+.fg-host .fg-lesson button.fg-primary,.fg-host .fg-lesson button.fg-coach:not(.fg-mic),.fg-host .fg-lesson button.fg-browse{
+ display:flex;width:fit-content;max-width:100%;min-height:44px;height:auto;gap:10px;text-align:left;justify-content:flex-start;align-items:center;background:transparent;color:var(--fg-tint);font-size:.96em;font-weight:570;padding:7px 0;border:0;box-shadow:none;margin:4px 0;border-radius:0;text-decoration:none;cursor:pointer;line-height:1.36}
+.fg-host .fg-lesson button.fg-primary{font-weight:670}
+.fg-host .fg-lesson button.fg-browse{color:var(--fg-note);font-size:.9em}
+.fg-host .fg-lesson .fg-translate svg,.fg-host .fg-lesson .fg-speaker svg{width:18px;height:18px}
+.fg-host .fg-lesson button.fg-primary + button.fg-coach:not(.fg-mic){margin-top:10px;border-top:1px solid var(--fg-seam);padding-top:12px;width:100%}
+#screen{--line-tap:#1058b4;--line-rule:rgba(117,142,170,.24)}
+#screen .shelf{--tap:var(--line-tap)}
+#screen .inline-pair{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0;width:100%;margin:0;padding:0;text-align:left}
+#screen .inline-en{min-width:0;display:flex;align-items:center;min-height:44px;padding:0 4px 0 0;overflow-wrap:anywhere}
+#screen .inline-en>:is(.english,.word-headword,.word-audio,p){margin:0;padding:5px 0;text-align:left;line-height:1.4;overflow-wrap:anywhere;min-width:0;background:transparent;border:0;box-shadow:none}
+#screen .inline-tools,#screen .clip-label{display:flex;gap:0;align-items:center;flex-wrap:nowrap;justify-content:flex-end}
+#screen .inline-tools{min-width:44px}
+#screen .inline-pair>:is(.translation,.meaning,.meaning-help){grid-column:1/-1;border:0;margin:1px 0 8px;padding:0;background:none;text-align:left;font-weight:400}
+#screen .inline-pair .meaning-help summary{display:none}
+#screen button.symbol:not(.header-icon),#screen .item button.symbol.primary,#screen .card button.symbol.primary{
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;padding:0;gap:0;margin:0;vertical-align:middle;color:var(--line-tap);background:none;border:none;box-shadow:none;cursor:pointer}
+#screen button.symbol svg{width:18px;height:18px;flex:none}
+#screen button.symbol[aria-expanded=true]{background:rgba(86,143,214,.13);border-radius:10px}
+#screen :is(.item,.clip-lesson,.career-entry,.prep-row){border:0;border-bottom:1px solid var(--line-rule);background:none;border-radius:0;padding:12px 0;box-shadow:none;margin:0}
+#screen .clip-label{justify-content:space-between}
+#screen .clip-label h2{font-size:.92em;font-weight:550;margin:0;color:inherit;opacity:.76}
+#screen .clip-lesson .speech-lines{margin:0;padding:0;display:block}
+#screen .clip-lesson .speech-lines .english{font-size:1.07em;font-weight:610;line-height:1.42}
+#screen .career-entry,#screen .clip-label,.driver-steps .prep-row summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#screen .career-entry h2{margin:0;font-size:1em}
+#screen .item:has(>button.symbol[data-hint="Luyện hội thoại"]),#screen .item:has(>button.symbol[data-hint="Luyện cả hai vai"]),#screen .item:has(>button.symbol[data-hint="Nghe & luyện"]){position:relative;padding-right:46px}
+#screen .item>button.symbol:is([data-hint="Luyện hội thoại"],[data-hint="Luyện cả hai vai"],[data-hint="Nghe & luyện"]){position:absolute;top:12px;right:0}
+#screen .item:has(>.inline-pair)>button.symbol:is([data-hint="Luyện cả hai vai"],[data-hint="Nghe & luyện"]){top:calc(12px + 1.48em)}
+#screen .driver-steps{display:block;max-width:660px}
+#screen .driver-steps>.check-row{display:flex;align-items:center;min-height:50px;gap:12px;cursor:pointer;font-size:.96em;margin:0;padding:6px 0}
+#screen .driver-steps input[type="checkbox"]{flex:none;width:20px;height:20px;accent-color:var(--line-tap)}
+#screen .driver-steps .prep-row{padding:0}
+#screen .driver-steps .prep-row summary{min-height:48px;cursor:pointer;list-style:none;color:var(--line-tap);font-weight:540;font-size:1em}
+#screen .prep-row summary::-webkit-details-marker{display:none}
+#screen .driver-steps .prep-row summary:after{content:'+';font-size:1.12em}
+#screen .driver-steps .prep-row[open] summary:after{content:'−'}
+#screen .driver-steps>button{color:var(--line-tap);display:inline-flex;min-height:44px;background:transparent;box-shadow:none;border:0;padding:8px 16px 8px 0;justify-content:flex-start;width:auto}
+#screen button.primary:not(.symbol):not(.fg-primary),#screen .card button:not(.symbol):not(.link-button):not(.task):not(.choice):not(.word-audio):not([role=tab]){width:auto;max-width:100%;height:auto;min-height:44px;line-height:1.35;padding:7px 10px;font-size:.95em;white-space:normal;box-shadow:none}
+#screen .card button:not(.symbol):not(.link-button):not(.task):not(.choice):not(.word-audio):not([role=tab]):not(.primary){background:none;color:var(--line-tap);border:none;border-radius:0}
+@media(hover:hover){#screen button.symbol:hover,.fg-host .fg-lesson button:hover{background:rgba(97,155,220,.13);border-radius:9px}}
+
+#screen{--line-tap:#87c6ff} #screen .shelf{--tap:#87c6ff}
+
+#screen .speech-lines .coach-note[hidden]{display:none!important}
+#screen .card button.career-link.symbol.primary{display:flex;justify-content:space-between;width:100%;max-width:none;flex:auto;min-height:48px;height:auto;gap:12px;cursor:pointer}
+#screen .career-link h2{flex:1;text-align:left;color:inherit;font-size:1em;line-height:1.35}
+#screen .career-entry{padding:3px 0}
+#screen .inline-pair .inline-tools button.symbol{min-height:44px;width:44px;min-width:44px}
+#screen .clip-lesson .speech-lines .inline-en{align-items:start}
+#screen .clip-lesson .speech-lines .english{padding:8px 0 4px}
+#screen .item>.row:has(button.inline-action){gap:6px;min-height:44px}
+#screen .card:has(input[type=range]) label:has(input[type=range]){flex:1}
+#screen .item .inline-pair{position:static}
+#screen .driver-steps > button{padding-right:18px}
+#screen .card .symbol[data-hint="Nghe thử giọng Mỹ"]{margin:0}
+#screen .studio-launch{border-top:1px solid var(--line-rule);margin-top:12px}
+#screen .card button.symbol svg,#screen button.symbol svg{height:19px;width:19px}
+#screen button.symbol{touch-action:manipulation}
 .ielts-study{max-width:46rem;margin:0 auto;width:100%;overflow-wrap:anywhere}
 .ielts-study .section-head{margin-bottom:.6rem}
 .ielts-study h2,.ielts-study h3{font-size:1.1rem;line-height:1.4;margin:.9rem 0 .4rem}
